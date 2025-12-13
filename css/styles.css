@@ -590,6 +590,9 @@ min-height:200px;
 	max-width: 100%;
 	gap: 20px;	
   }
+  .logo-sub-row.bottom-row {
+  justify-content: center;
+}
   
   .top-row {
 	display: flex;
@@ -621,7 +624,9 @@ min-height:200px;
   .large-logo .logo-img {
 	width: 100px;
   }
-  
+    .medium-logo .logo-img {
+	width: 85px;
+  }
   .small-logo .logo-img {
 	width: 70px;
   }

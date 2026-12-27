@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VO₂max scoring workflow | Matthew Dunne, PhD</title><link rel="icon" href="assets/favicon_brain.png">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.55 'Segoe UI',Arial,sans-serif;color:#23303a;background:#f5f7f9}header{background:#18212a;color:white;padding:12px 24px;display:flex;gap:22px;align-items:center}header a{color:white;text-decoration:none}header img{width:26px;vertical-align:middle;margin-right:9px}main{width:min(1240px,94%);margin:26px auto 50px}h1{font-size:clamp(30px,4vw,42px);font-weight:600;margin:8px 0}h2{font-size:21px;font-weight:600;margin:0 0 12px}h3{font-size:17px;margin:0 0 12px}p{margin:0 0 14px;color:#50606c}small{color:#52616e}a{color:#285d9c}.notice{background:#fff6dc;border:1px solid #e9d7a4;color:#504426;border-radius:4px;padding:13px 17px;margin:18px 0}.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:21px;align-items:start}.panel{border:1px solid #dce1e6;background:white;border-radius:5px;padding:20px;margin-bottom:18px}.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.age{display:block;margin-bottom:16px}.age input{width:100%}input,button,select{font:inherit}input[type=number],select{padding:8px;border:1px solid #b9c4cf;border-radius:4px;background:#fff;color:#24313a}input[type=range]{width:100%;accent-color:#386ba9}label{font-weight:600;color:#344351}button{cursor:pointer;padding:9px 13px;color:#285d9c;border:1px solid #b9c4cf;border-radius:4px;font-weight:600;background:white}button:hover{background:#e8f1fb}button.primary{background:#386ba9;color:#fff;border-color:#386ba9}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d9912d;outline-offset:2px}.stage-inputs{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0 18px}.stage-inputs label{font-size:12px}.stage-inputs input{display:block;width:100%;margin-top:4px}details{margin:18px 0}summary{cursor:pointer;color:#285d9c;font-weight:600}input[type=file]{max-width:100%;font-size:13px;margin:8px 0 16px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}.stat{background:#eff4fa;border:1px solid #dce5ed;border-radius:4px;padding:13px}.stat b{font-size:24px;font-weight:600;display:block;color:#285d9c;font-variant-numeric:tabular-nums}.stat small{font-size:12px;line-height:1.35;display:block}.status{border-left:4px solid #386ba9;background:#eef4fb;padding:10px 14px;margin-bottom:18px}.status.warning{border-color:#c78b27;background:#fff5dd}.plot{display:block;width:100%;height:auto;margin:8px 0}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:490px;font-size:13px}td,th{border-bottom:1px solid #e1e5e8;padding:9px 8px;text-align:right;white-space:nowrap}th{background:#edf3f8;font-size:12px;color:#31465b}td:first-child,th:first-child{text-align:left}.eligible{color:#25694f;font-weight:600}.rejected{color:#94641d;font-weight:600}.legend{display:flex;flex-wrap:wrap;gap:17px;color:#465461;font-size:12px}.key{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}.method{margin-top:14px;font-size:13px}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.steps div{background:#f4f6f9;border-top:2px solid #7395b9;padding:9px 10px;font-size:13px}.steps b{display:block;color:#285d9c}.muted{font-size:12px}.file-status{font-size:13px;color:#285d9c}.file-status.error{color:#9c3b18}.fit-wrap{margin-bottom:18px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stage-inputs{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){header{gap:12px;padding:12px;font-size:13px}main{width:95%}.panel{padding:13px}.stage-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr 1fr}.stat b{font-size:20px}}
+.layout>*{min-width:0}.panel{min-width:0}.stat{min-width:0;overflow-wrap:anywhere}@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.scrolltip{display:none}@media(max-width:560px){.scrolltip{display:block;margin:10px 0}}</style></head>
+<body><header><a href="vo2max.html"><img src="assets/favicon_brain.png" alt="">Back to project</a><a href="index.html#projects">All projects</a></header>
+<main><h1>VO₂max scoring workflow</h1><p>Explore how the R batch calculator transforms heart-rate samples into a regression-based estimate.</p><div class="notice"><strong>Portfolio demonstration · simulated data.</strong> This browser version illustrates my R workflow and adds checks for missing blocks and invalid fits. The output is illustrative and is not a clinical assessment, fitness recommendation or a guideline for performing an exercise test. Use fictional recordings only. All calculations occur locally in your browser.</div>
+<div class="layout"><div class="panel">
+<h2>Explore the inputs</h2><label class="age">Example age (years)<input id="age" type="number" min="18" max="90" step="1" value="22"></label>
+<label for="scenario">Synthetic recording</label><select id="scenario" style="width:100%;margin:5px 0 12px"><option value="steady">Stable five-stage recording</option><option value="variable">Non-steady stage</option><option value="early">Threshold reached early</option><option value="short">Too little data</option></select>
+<p class="muted">Modify the simulated heart-rate levels. Each stage consists of 12 groups of 15 samples, with the final four block means used to score that stage.</p>
+<div class="stage-inputs" id="stage-inputs"></div>
+<label for="variability">Variation among block means <output id="var-value">2 bpm</output></label><input id="variability" type="range" min="0" max="20" step="1" value="2">
+<div class="line" style="margin-top:12px"><button class="primary" type="button" id="calc">Calculate</button><button id="reset" type="button">Reset example</button></div>
+<details><summary>Load a fictional Polar-format CSV</summary><p class="muted" style="margin-top:8px">The script skips the first four rows, reads the first column for the termination time and the third for heart rate, then calculates 15-row block means. The browser demo supports this format locally. Do not use identifiable or participant data.</p><input id="csv" type="file" accept=".csv,text/csv"><div class="line"><button id="download" type="button">Download synthetic example CSV</button><button id="use-example" type="button">Return to synthetic data</button></div><p class="file-status" id="file-status" role="status"></p></details>
+<p class="muted">This model assumes the specified sequence of stages and oxygen costs. With one sample per second, 15 samples correspond to 15 seconds. The R script uses row counts directly.</p>
+</div><div>
+<div class="stats" aria-live="polite"><div class="stat"><small>Estimated VO₂max</small><b id="vo2">—</b><small>mL/kg/min · illustrative</small></div><div class="stat"><small>Regression R²</small><b id="r2">—</b><small>Fit across eligible stages</small></div><div class="stat"><small>Stages included</small><b id="stages">—</b><small>Of five possible stages</small></div><div class="stat"><small>Predicted max HR / scoring threshold</small><b id="maxhr">—</b><small>Beats per minute</small></div></div>
+<div id="status" role="status" class="status"></div>
+<div class="panel fit-wrap"><h2>Regression and extrapolation</h2><svg class="plot" id="fit-plot" viewBox="0 0 700 380" role="img" aria-label="Stage oxygen cost versus mean heart rate with fitted linear regression"></svg><div class="legend"><span><i class="key" style="background:#386ba9;height:8px;width:8px;border-radius:50%"></i>Eligible stage</span><span><i class="key" style="background:#c5974b;height:8px;width:8px;border-radius:50%"></i>Excluded stage</span><span><i class="key" style="background:#3c535e"></i>Fitted segment</span><span><i class="key" style="border-top:2px dashed #285d9c"></i>Extrapolation to predicted maximum</span></div><p class="method" id="fit-details"></p></div>
+<div class="panel"><h2>Recorded heart-rate pattern</h2><svg id="hr-plot" class="plot" viewBox="0 0 700 240" role="img" aria-label="Heart rate block means and retrospective termination threshold"></svg><div class="legend"><span><i class="key" style="background:#386ba9"></i>Complete block mean used before trimming</span><span><i class="key" style="background:#adb6c0"></i>After trimming or incomplete</span><span><i class="key" style="border-top:2px dashed #b77229"></i>85% predicted max scoring threshold</span></div></div>
+<div class="panel"><h2>Stage-by-stage quality checks</h2><small class="scrolltip">Scroll sideways to see all measurements ↔</small><div class="table-wrap" tabindex="0"><table><thead><tr><th>Stage</th><th>O₂ cost</th><th>HR mean (bpm)</th><th>SD (bpm)</th><th>SD/mean</th><th>Included?</th></tr></thead><tbody id="stage-results"></tbody></table></div><p class="method">The script uses the last four complete 15-row blocks in each stage. This demo requires all four block means to be valid and SD / mean strictly below 0.08. A missing complete stage or insufficient valid means prevents inclusion.</p></div>
+</div></div>
+<div class="panel"><h2>How the scoring pipeline works</h2><div class="steps"><div><b>1. Trim</b>Find first sample at or above the retrospective scoring threshold.</div><div><b>2. Summarize</b>Average complete 15-row groups and derive stage heart rates.</div><div><b>3. Select</b>Keep stages satisfying the variability rule.</div><div><b>4. Estimate</b>Regress assigned oxygen cost on heart rate and extrapolate to predicted max HR.</div></div><p class="method">The output is a protocol-based prediction. It is not a measured maximal oxygen uptake value. A two-stage fit has R² of 1 by construction when the predictor varies; extrapolation may be unreliable even when R² is high.</p></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), costs=[10.2,13.3,17.3,21.9,27.0], starts=[9,21,33,45,57];
+const initial=[95,110,125,141,155];
+let fileRows=null;
+const stageInputs=initial.map((val,i)=>{const label=document.createElement('label');label.textContent='Stage '+(i+1)+' HR (bpm)';const input=document.createElement('input');input.type='number';input.min=40;input.max=230;input.step=1;input.value=val;label.append(input);$('stage-inputs').append(label);return input});
+const mean=xs=>xs.reduce((s,x)=>s+x,0)/xs.length;
+function sampleSD(xs){if(xs.length<2)return NaN;const m=mean(xs);return Math.sqrt(xs.reduce((s,x)=>s+(x-m)**2,0)/(xs.length-1))}
+function roundEven(x){const f=Math.floor(x);return Math.abs(x-f-.5)<1e-10?(f%2?f+1:f):Math.round(x)}
+function fakeRows(){
+ const base=stageInputs.map(x=>+x.value), spread=+$('variability').value, mode=$('scenario').value, length=mode==='short'?120:900;
+ const rows=[];
+ for(let i=0;i<length;i++){
+   const stage=Math.min(4,Math.floor(i/180)), block=Math.floor(i/15)%12;
+   const variation=(block%4===0?-1.2:block%4===1?.7:block%4===2?-.4:.9)*spread;
+   const extra=mode==='variable'&&stage===2&&block>=8?[-22,20,-18,19][block-8]:0;
+   const boost=mode==='early'&&stage===2&&block>=6?50:0;
+   rows.push({time:String(i),hr:base[stage]+variation+extra+boost+1.4*Math.sin(i*.9)});
+ }
+ return rows;
+}
+function csvRows(text){
+ // Parse CSV fields including quoted values and escaped double quotes.
+ const result=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){field+='"';i++}else quoted=!quoted}
+ else if(c===','&&!quoted){row.push(field);field=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);result.push(row);row=[];field=''}else field+=c}
+ if(quoted)throw Error('Unclosed quoted CSV field.');
+ if(field||row.length){row.push(field);result.push(row)}
+ const records=result.slice(4).filter(r=>r.some(x=>x.trim()!==''));
+ if(!records.length||records.some(r=>r.length<3))throw Error('Expected data rows with at least 3 columns after the four metadata rows.');
+ return records.map((r,i)=>{const raw=r[2].trim();if(!raw||/^NA$/i.test(raw))return {time:r[0],hr:NaN};const hr=Number(raw);if(!Number.isFinite(hr)||hr<=0||hr>300)throw Error('Use a positive fictional heart rate up to 300 (data row '+(i+1)+').');return {time:r[0],hr}})
+}
+function blockMeans(rows){
+ const means=[];
+ for(let i=0;i+15<=rows.length;i+=15){const values=rows.slice(i,i+15).map(r=>r.hr);means.push(values.every(Number.isFinite)?mean(values):NaN)}
+ return means;
+}
+function score(rows,age){
+ const max=208-.7*age,threshold=roundEven(.85*max),first=rows.findIndex(x=>Number.isFinite(x.hr)&&x.hr>=threshold);
+ const used=first>=0?rows.slice(0,first+1):rows,blocks=blockMeans(used);
+ const stages=starts.map((s,i)=>{
+  const vals=blocks.length>=s+3?blocks.slice(s-1,s+3).filter(Number.isFinite):[];
+  const hr=vals.length?mean(vals):NaN,sd=sampleSD(vals),cv=sd/hr;
+  return {stage:i+1,vo2:costs[i],hr,sd,cv,include:vals.length===4&&Number.isFinite(cv)&&cv<.08};
+ });
+ const ok=stages.filter(x=>x.include);let fit=null;
+ if(ok.length>=2){
+  const mx=mean(ok.map(x=>x.hr)),my=mean(ok.map(x=>x.vo2)),varx=ok.reduce((s,x)=>s+(x.hr-mx)**2,0);
+  if(varx>0){const slope=ok.reduce((s,x)=>s+(x.hr-mx)*(x.vo2-my),0)/varx,intercept=my-slope*mx,sse=ok.reduce((s,x)=>s+(x.vo2-(intercept+slope*x.hr))**2,0),sst=ok.reduce((s,x)=>s+(x.vo2-my)**2,0);fit={slope,intercept,r2:1-sse/sst,vo2:intercept+slope*max}}
+ }
+ return {max,threshold,first,blocks,stages,ok,fit,termTime:first>=0?rows[first].time:null};
+}
+const fmt=(x,n=1)=>Number.isFinite(x)?x.toFixed(n):'—';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function axes(w,h,xb,yb,xlabel,ylabel){
+ const pad={l:64,r:26,t:22,b:51},x=v=>pad.l+(w-pad.l-pad.r)*(v-xb[0])/(xb[1]-xb[0]),y=v=>h-pad.b-(h-pad.t-pad.b)*(v-yb[0])/(yb[1]-yb[0]);
+ let html='';
+ for(let i=0;i<=5;i++){const xx=xb[0]+(xb[1]-xb[0])*i/5,yy=yb[0]+(yb[1]-yb[0])*i/5;
+ html+='<line x1="'+x(xb[0])+'" y1="'+y(yy)+'" x2="'+x(xb[1])+'" y2="'+y(yy)+'" stroke="#e2e7ec"/><text x="'+(pad.l-8)+'" y="'+(y(yy)+4)+'" text-anchor="end" fill="#52616e" font-size="11">'+fmt(yy,0)+'</text><text x="'+x(xx)+'" y="'+(h-pad.b+17)+'" text-anchor="middle" fill="#52616e" font-size="11">'+fmt(xx,0)+'</text>';
+ }
+ html+='<path d="M'+pad.l+' '+pad.t+'V'+(h-pad.b)+'H'+(w-pad.r)+'" fill="none" stroke="#75828d"/><text x="'+(w/2)+'" y="'+(h-7)+'" font-size="12" text-anchor="middle">'+xlabel+'</text><text transform="translate(14 '+h/2+') rotate(-90)" font-size="12" text-anchor="middle">'+ylabel+'</text>';
+ return {x,y,html};
+}
+function validFit(f){return !!f && Number.isFinite(f.slope) && f.slope>0 && Number.isFinite(f.vo2) && f.vo2>0}
+function fitPlot(r){
+ const vals=r.stages.filter(s=>Number.isFinite(s.hr)),hrs=vals.map(s=>s.hr).concat(r.max),min=Math.max(0,Math.floor((Math.min(...hrs)-8)/10)*10),max=Math.ceil((Math.max(...hrs)+5)/10)*10;
+ const yvals=costs.concat(validFit(r.fit)?r.fit.vo2:[]),ylo=Math.min(0,Math.floor(Math.min(...yvals)/10)*10),yhi=Math.max(30,Math.ceil((Math.max(...yvals)+3)/10)*10);
+ const a=axes(700,380,[min,max],[ylo,yhi],'Heart rate (bpm)','Oxygen cost (mL/kg/min)');
+ const circle=(x,y,c,l)=>'<circle cx="'+a.x(x)+'" cy="'+a.y(y)+'" r="5" fill="'+c+'"><title>'+esc(l)+'</title></circle>';
+ let html=a.html;
+ if(r.fit){const f=r.fit,z=v=>f.intercept+f.slope*v,lo=Math.min(...r.ok.map(s=>s.hr)),hi=Math.max(...r.ok.map(s=>s.hr));html+='<line x1="'+a.x(lo)+'" y1="'+a.y(z(lo))+'" x2="'+a.x(hi)+'" y2="'+a.y(z(hi))+'" stroke="#3c535e" stroke-width="2"/>';if(validFit(f))html+='<line x1="'+a.x(r.max>=hi?hi:lo)+'" y1="'+a.y(z(r.max>=hi?hi:lo))+'" x2="'+a.x(r.max)+'" y2="'+a.y(f.vo2)+'" stroke="#285d9c" stroke-width="2" stroke-dasharray="7 4"/><line x1="'+a.x(r.max)+'" x2="'+a.x(r.max)+'" y1="'+a.y(ylo)+'" y2="'+a.y(f.vo2)+'" stroke="#7894a8" stroke-dasharray="3 4"/>'+circle(r.max,f.vo2,'#285d9c','Illustrative estimate '+fmt(f.vo2));}
+ for(const s of vals)html+=circle(s.hr,s.vo2,s.include?'#386ba9':'#c5974b','Stage '+s.stage+' · '+fmt(s.hr)+' bpm');$('fit-plot').innerHTML=html;
+}
+function hrPlot(rows,r){
+ const blocks=blockMeans(rows);
+ const vals=blocks.filter(Number.isFinite).concat(r.threshold),ylo=Math.max(0,Math.floor((Math.min(...vals)-8)/10)*10),yhi=Math.ceil((Math.max(...vals)+8)/10)*10;
+ const a=axes(700,240,[0,Math.max(60,blocks.length)],[ylo,yhi],'15-sample block index','Heart rate (bpm)');
+ let html=a.html+'<line x1="'+a.x(0)+'" x2="'+a.x(Math.max(60,blocks.length))+'" y1="'+a.y(r.threshold)+'" y2="'+a.y(r.threshold)+'" stroke="#b77229" stroke-width="1.5" stroke-dasharray="5 4"/>';
+ for(let i=1;i<blocks.length;i++)if(Number.isFinite(blocks[i])&&Number.isFinite(blocks[i-1]))html+='<line x1="'+a.x(i)+'" x2="'+a.x(i+1)+'" y1="'+a.y(blocks[i-1])+'" y2="'+a.y(blocks[i])+'" stroke="'+(i<r.blocks.length?'#386ba9':'#adb6c0')+'" stroke-width="2"/>';
+ $('hr-plot').innerHTML=html;
+}
+function render(){
+ const age=+$('age').value;
+ if(!$('age').value||!Number.isInteger(age)||age<18||age>90||(!fileRows&&stageInputs.some(i=>!i.value||+i.value<40||+i.value>230))){$('status').className='status warning';$('status').textContent='Enter a valid fictional age and synthetic heart-rate levels within the example input ranges.';['vo2','r2','stages','maxhr'].forEach(id=>$(id).textContent='—');$('fit-plot').innerHTML='';$('hr-plot').innerHTML='';$('stage-results').innerHTML='';$('fit-details').textContent='';return}
+ const rows=fileRows||fakeRows(),r=score(rows,age);
+ $('vo2').textContent=validFit(r.fit)?fmt(r.fit.vo2):'—';$('r2').textContent=r.fit?(r.fit.r2<.90&&r.fit.r2>=.8995?'<0.900':fmt(r.fit.r2,3)):'—';$('stages').textContent=r.ok.length+' / 5';$('maxhr').textContent=fmt(r.max)+' / '+r.threshold;
+ let status=(fileRows?'Local fictional CSV. ':'Synthetic recording. ')+r.blocks.length+' complete 15-row blocks. '+(r.first>=0?'First threshold crossing at row '+(r.first+1)+' (time '+r.termTime+'); later rows excluded. ':'No threshold crossing in this recording. ');
+ if(!r.fit)status+='Insufficient eligible, distinct heart-rate stages for a regression. ';
+ if(r.fit&&r.fit.r2<0.90)status+='Review the fit. R² is below 0.90. Inspect the stage values before interpreting the estimate. ';
+ if(r.ok.length===2)status+='Review the fit. Only two stages passed. A perfect fit with two points does not establish reliability. ';
+ if(r.fit&&!validFit(r.fit))status+='Estimate withheld. The slope and the extrapolated estimate must both be positive and finite. Check the stage order and inputs.';
+ $('status').textContent=status;$('status').className='status'+(!validFit(r.fit)||r.ok.length===2||(r.fit&&r.fit.r2<0.90)?' warning':'');
+ $('fit-details').textContent=validFit(r.fit)?'Fit: VO₂ = '+fmt(r.fit.intercept,3)+(r.fit.slope>=0?' + ':' − ')+fmt(Math.abs(r.fit.slope),3)+' × HR. Evaluated at '+fmt(r.max)+' bpm.':r.fit?'The fitted segment is shown for review. Extrapolation is disabled.':'No valid line to extrapolate.';
+ fitPlot(r);hrPlot(rows,r);
+}
+function useSynthetic(){fileRows=null;$('csv').value='';$('file-status').textContent='Using the synthetic recording.';$('file-status').className='file-status';stageInputs.forEach(x=>x.disabled=false);$('variability').disabled=false;$('scenario').disabled=false}
+function reset(){useSynthetic();$('age').value=22;$('scenario').value='steady';$('variability').value=2;$('var-value').value='2 bpm';stageInputs.forEach((x,i)=>x.value=initial[i]);render()}
+$('calc').onclick=render;$('reset').onclick=reset;$('use-example').onclick=()=>{useSynthetic();render()};
+$('scenario').onchange=render;$('age').oninput=render;stageInputs.forEach(i=>i.oninput=render);
+$('variability').oninput=()=>{$('var-value').value=$('variability').value+' bpm';render()};
+$('csv').onchange=async()=>{const f=$('csv').files[0];if(!f)return;try{if(f.size>8e6)throw Error('Use a small fictional recording (under 8 MB).');fileRows=csvRows(await f.text());if(fileRows.length>100000)throw Error('Use no more than 100,000 synthetic samples.');$('file-status').textContent='Loaded '+fileRows.length+' samples locally.';$('file-status').className='file-status';stageInputs.forEach(x=>x.disabled=true);$('variability').disabled=true;$('scenario').disabled=true;render()}catch(e){useSynthetic();$('file-status').textContent=e.message;$('file-status').className='file-status error';render()}};
+$('download').onclick=()=>{const text='Synthetic example,not participant data\nDemo,only\nColumns,time and heart rate\nMetadata,row four\n'+fakeRows().map(r=>r.time+',0,'+r.hr.toFixed(4)).join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='synthetic_polar_example.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+render();
+</script>
+</body></html>

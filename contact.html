@@ -64,6 +64,7 @@ nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
 </div>
 <label for="message">Message</label>
 <textarea id="message" name="message" required rows="4" maxlength="5000" placeholder="What’s on your mind?"></textarea>
+<p style="font-size:.9rem">FormSubmit forwards your details and message to my inbox. Please omit sensitive information. <a href="privacy.html">Privacy details</a></p>
 <div class="send-row"><button type="submit">Send message</button><span>Delivered by <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a></span></div>
 <div id="feedback" role="status"></div>
 </form>
@@ -84,7 +85,7 @@ form.addEventListener('submit',event=>{
 const copyButton=document.getElementById('copy'), email=document.getElementById('email'), notice=document.getElementById('notice');
 copyButton.hidden=false;
 copyButton.onclick=async()=>{
- try{await navigator.clipboard.writeText(email.textContent);notice.textContent='Email address copied.'}
+ try{await navigator.clipboard.writeText(email.textContent);document.dispatchEvent(new Event('md-email-copied'));notice.textContent='Email address copied.'}
  catch{const selection=getSelection(),range=document.createRange();range.selectNodeContents(email);selection.removeAllRanges();selection.addRange(range);notice.textContent='Email address selected. Use your device’s Copy command.'}
 };
 </script></body></html>

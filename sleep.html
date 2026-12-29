@@ -40,11 +40,13 @@
 }
 </script>
 <link rel="stylesheet" href="portfolio-updates.css">
+<link href="figure-viewer.css" rel="stylesheet">
+<script defer src="figure-viewer.js?v=2"></script>
 <style>
-#sleep-forest {font:normal 16px/1.5 "Open Sans",sans-serif;color:#233c54;padding:clamp(15px,3vw,26px)}
-#sleep-forest small {margin:0;display:block;letter-spacing:.075em;text-transform:uppercase;font-size:11px}
-#sleep-forest h3 {margin:7px 0 10px;letter-spacing:-.02em}
-#sleep-forest .rf-input {margin:0 0 18px;font-size:16px;line-height:1.55}
+:is(#sleep-forest,.reader-content .rf-expanded) {font:normal 16px/1.5 "Open Sans",sans-serif;color:#233c54;padding:clamp(15px,3vw,26px)}
+:is(#sleep-forest,.reader-content .rf-expanded) small {margin:0;display:block;letter-spacing:.075em;text-transform:uppercase;font-size:11px}
+:is(#sleep-forest,.reader-content .rf-expanded) h3 {margin:7px 0 10px;letter-spacing:-.02em}
+:is(#sleep-forest,.reader-content .rf-expanded) .rf-input {margin:0 0 18px;font-size:16px;line-height:1.55}
 .rf-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .rf-tree {border:1px solid #d8e2eb;border-radius:8px;background:#fff;padding:12px 8px 14px;text-align:center}
 .rf-tree b {font-size:14px;color:#466381}
@@ -54,7 +56,7 @@
 .rf-lines {display:block;width:100%;height:26px}
 .rf-mean {background:#e1f1ee;border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px;margin-bottom:16px;color:#165552}
 .rf-mean b {font-size:19px}
-#sleep-forest figcaption {margin:0;font-size:14px}
+:is(#sleep-forest,.reader-content .rf-expanded) figcaption {margin:0;font-size:14px}
 @media(max-width:740px){
  .rf-grid {grid-template-columns:1fr;gap:8px}
  .rf-tree {display:grid;grid-template-columns:34% 1fr;text-align:left;gap:3px 10px;padding:10px 12px}
@@ -67,7 +69,7 @@
 </style>
 </head>
 <body id="home"><a class="skip" href="#main">Skip to content</a><header><nav><a class="logo" href="index.html"><img alt="" src="brain-nav.svg" width="32" height="32">Matt Dunne</a>
-<div class="links"><a href="index.html#home">Home</a><a href="index.html#introText">About me</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#papers">Publications</a><a href="#contactMe">Contact</a></div><a class="btn" href="Matthew-Dunne-Resume.pdf">Resume <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></nav></header>
+<div class="links"><a href="index.html#home">Home</a><a href="index.html#introText">About me</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#papers">Publications</a><a href="contact.html">Contact</a></div><a class="btn" href="Matthew-Dunne-Resume.pdf">Resume <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></nav></header>
 <main id="main"><article><a class="back-link" href="index.html#projects">← All projects</a><small>Wearables · Supervised learning</small><h1>Estimating sleep windows from waist-worn activity</h1>
 <p class="lead">I trained a random forest to classify each minute of a participant’s day as sleep or wakefulness. I used over 231,000 minutes of activity counts from waist-worn ActiGraph monitors and matched them to sleep diaries from 23 participants.</p>
 <div class="result-strip"><div><b>231,000+</b><span>Diary-labeled observations</span></div><div><b>23</b><span>Participants</span></div><div><b>0.88</b><span>Mean ROC AUC</span></div><div><b>83%</b><span>Mean accuracy</span></div></div>
@@ -120,4 +122,4 @@
 <h2>What I’d check next</h2>
 <ul class="method-list"><li>Audit diary completeness, interval coverage and nonwear before treating unlabeled minutes as wake.</li><li>Compare participant-level performance with simpler activity-threshold and established actigraphy baselines.</li><li>Compare nightly sleep duration, onset and offset estimates.</li><li>Evaluate probability calibration and test changes to temporal features on held-out participants; an independent physiological reference would be needed to establish physiological sleep accuracy.</li></ul>
 <section class="related-work" aria-labelledby="related-title"><h2 id="related-title">Related projects</h2><ul><li><a href="shift.html">Distribution shift in wearable data<span aria-hidden="true">→</span></a></li><li><a href="states.html">Tracking changes in brain connectivity<span aria-hidden="true">→</span></a></li><li><a href="exercise.html">Running a randomized exercise trial<span aria-hidden="true">→</span></a></li></ul><a class="all-work" href="index.html#projects">View all projects <span aria-hidden="true">→</span></a></section></article></main>
-<footer id="contactMe"><section><small>Contact · Boston, MA</small><h2>Let’s talk.</h2><p>I'm based in Boston and open to both local and remote opportunities. Whether you're working on an interesting data science problem, building something new or simply interested in exchanging ideas, I'd love to hear from you.</p><div class="actions"><a href="mailto:matt.dunne14@gmail.com">matt.dunne14@gmail.com <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a href="https://www.linkedin.com/in/matthew-dunne14/">LinkedIn <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a href="https://github.com/matt-dunne">GitHub <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a download="" href="Matthew-Dunne-Resume.pdf">Download resume ↓</a><a href="#home">Back to top ↑</a></div></section></footer></body></html>
+<footer id="contactMe"><section><small>Contact · Boston, MA</small><h2>Let’s talk.</h2><p>I'm based in Boston and open to both local and remote opportunities. Whether you're working on an interesting data science problem, building something new or simply interested in exchanging ideas, I'd love to hear from you.</p><div class="actions"><a href="contact.html">Contact me →</a><a href="mailto:matt@matthewdunnephd.com">matt@matthewdunnephd.com <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a href="https://www.linkedin.com/in/matthew-dunne14/">LinkedIn <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a href="https://github.com/matt-dunne">GitHub <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a download="" href="Matthew-Dunne-Resume.pdf">Download resume ↓</a><a href="#home">Back to top ↑</a></div></section></footer></body></html>

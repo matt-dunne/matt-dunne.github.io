@@ -69,7 +69,7 @@ td{border-top:1px solid #ddd}
 <body><div style="padding:10px 16px;background:#17212a;color:#fff;font:14px Arial,sans-serif;"><a href="cognition.html" style="color:#fff;text-decoration:none;">← Back to project</a> &nbsp; | &nbsp; <a href="index.html#projects" style="color:#fff;text-decoration:none;">All projects</a></div>
 <div class="container">
 <div class="demo-banner"><span class="symbol" aria-hidden="true">ⓘ</span><div><strong>Portfolio demonstration.</strong> Uses a fictional reference cohort and illustrative fitted models, not MIDUS norms. Results are for demonstrating the scoring workflow only, not clinical or research interpretation. Inputs are processed locally and are not saved.</div></div>
-<h1>BTACT scoring demo</h1><p><strong>Brief Test of Adult Cognition by Telephone (BTACT)</strong></p><p>This telephone assessment covers memory, attention, reasoning, fluency and processing speed. Enter fictional whole-number counts or use the example. The demo uses fictional norms and cannot determine study eligibility.</p>
+<h1>BTACT scoring demo</h1><p><strong>Brief Test of Adult Cognition by Telephone (BTACT)</strong></p><p>Try the example or enter fictional whole numbers for the six tests of memory, attention, reasoning, fluency and processing speed. The demo uses fictional norms and can’t determine study eligibility.</p>
 <div class="layout">
 <aside class="well">
 <form id="scoreForm" novalidate>
@@ -98,8 +98,8 @@ td{border-top:1px solid #ddd}
 <div id="warning" hidden></div>
 <hr>
 <div class="description">
-<p>The BTACT composite is the average of six reference-standardized subtest z-scores. The demographic-adjusted score is based on the available age, education, and occupation information.</p>
-<p class="notice-small">The original calculator uses MIDUS-derived reference statistics and regression models. This public demonstration recreates its calculation logic with synthetic parameters and does not contain participant-level data or the original norming objects.</p>
+<p>The calculator converts each subtest score to a z-score and averages the six z-scores. It then adjusts the composite using the available information about age, education and occupation.</p>
+<p class="notice-small">I used reference statistics and regression models from MIDUS in the original calculator. This demo uses simulated values for those calculations and contains no participant records or original norming data.</p>
 </div>
 <details id="details" class="details" hidden>
 <summary>View calculation details</summary>

@@ -5,24 +5,38 @@
  const buttons = Array.from(section.querySelectorAll('.skill-logo'));
  const panel = section.querySelector('#skill-panel');
  const details = buttons.map(button => section.querySelector('#skill-'+button.dataset.skill));
- const hover = matchMedia('(min-width: 900px) and (any-hover: hover) and (any-pointer: fine)');
  const pop = section.querySelector('#skill-pop');
  const [heading,body,links] = pop.children;
+ document.body.append(pop);
  function render(i){
   details.forEach((item,j)=>item.hidden=i!==j);
   buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
  }
- let timer,active=null,scrolling=false;
+ let timer,active=null;
  const cancel=()=>clearTimeout(timer);
  function hide(){cancel();pop.hidden=true;active=null;}
  function leave(){cancel();timer=setTimeout(hide,150);}
  function position(){
   if(!active)return;
-  const r=active.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
-  if(r.bottom<=0||r.top>=innerHeight){hide();return;}
-  const right=r.right+9;
-  pop.style.left=(right+w<=document.documentElement.clientWidth-12?right:Math.max(12,r.left-w-9))+'px';
-  pop.style.top=Math.max(12,Math.min(innerHeight-h-12,r.top+(r.height-h)/2))+'px';
+  const r=active.getBoundingClientRect();
+  const width=document.documentElement.clientWidth;
+  const top=innerHeight>480 ? 76 : 8;
+  if(r.bottom<=top||r.top>=innerHeight){hide();return;}
+  const gap=9, edge=12;
+  pop.style.maxHeight=Math.max(80,innerHeight-top-edge)+'px';
+  const w=pop.offsetWidth;
+  let x=r.right+gap;
+  if(x+w>width-edge)x=r.left-w-gap;
+  let y=r.top+(r.height-pop.offsetHeight)/2;
+  if(x<edge){
+   // In narrow browser windows put the card above or below the button.
+   x=Math.max(edge,Math.min(width-edge-w,r.left+(r.width-w)/2));
+   const below=innerHeight-edge-r.bottom-gap,above=r.top-top-gap;
+   pop.style.maxHeight=Math.max(64,above,below)+'px';
+   y=below>=above?r.bottom+gap:r.top-gap-pop.offsetHeight;
+  }
+  pop.style.left=x+'px';
+  pop.style.top=Math.max(top,Math.min(innerHeight-pop.offsetHeight-edge,y))+'px';
  }
  function preview(i){
   cancel();active=buttons[i];render(i);
@@ -33,19 +47,16 @@
   pop.hidden=false;position();
  }
  buttons.forEach((button,i)=>{
-  button.addEventListener('pointerenter',e=>{if(!scrolling && hover.matches && e.pointerType!=='touch')preview(i);});
-  button.addEventListener('pointermove',e=>{
-   if(scrolling && hover.matches && e.pointerType!=='touch'){
-    scrolling=false;
-    preview(i);
-   }
+  // Respond to the actual input device, including mice on hybrid screens.
+  button.addEventListener('pointerenter',e=>{
+   if(e.pointerType==='mouse' || (e.pointerType==='pen' && !e.buttons))preview(i);
   });
   button.addEventListener('pointerleave',leave);
   button.addEventListener('focus',()=>{if(button.matches(':focus-visible')){hide();render(i);}});
   button.addEventListener('click',e=>{
    hide();render(i);
    if(e.detail===0)panel.focus({preventScroll:true});
-   scrolling=true;
+
    panel.scrollIntoView({block:'nearest'});
   });
  });
@@ -59,8 +70,8 @@
   if(panel.contains(document.activeElement))buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.focus();
  }});
  window.addEventListener('scroll',position,{passive:true});
- window.addEventListener('resize',hide);
- hover.addEventListener('change',hide);
+ window.addEventListener('resize',position);
+
  render(0);
  section.querySelector('.skill-groups').hidden=false;
  section.querySelector('.skill-instructions').hidden=false;

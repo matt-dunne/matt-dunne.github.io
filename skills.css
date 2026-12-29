@@ -14,7 +14,7 @@
 #skill-panel .skill-detail>img,#skill-panel .power-marks {max-width:140px;justify-self:center;width:100%}
 .skill-links {display:flex;flex-wrap:wrap;gap:10px 20px}
 .skill-links a {font-weight:600;text-decoration:underline;text-underline-offset:4px;color:#315e91}
-@media (min-width:900px) and (any-hover:hover) and (any-pointer:fine) {
+@media (any-hover:hover) {
  #skills .hover-hint {display:inline}
  #skills .touch-hint {display:none}
 }

@@ -1,37 +1,70 @@
-const skillButtons = Array.from(document.querySelectorAll('.skill-logo'));
-let pinned = null;
-function showSkill(index){
-  const template = document.querySelector('#skill-'+index);
-  if(!template)return;
-  document.querySelector('#skill-preview').src = template.dataset.src;
-  document.querySelector('#skill-name').textContent = template.dataset.name;
-  document.querySelector('#skill-desc').textContent = template.content.textContent;
-  const examples=document.querySelector('#examples');
-  examples.replaceChildren();
-  const pages=['sleep motion foraging','vo2max fantasy_football','','shift sleep','gaze navigation','sleep shift','sleep gaze mixtures','navigation shift exercise','states sleep foraging','shift navigation','motion tuning-curves','face-memory-task foraging exercise','','','reminders','study-coordination','study-coordination reminders','infrastructure'];
-  const titles={sleep:'Sleep classification',motion:'Motion QC',foraging:'Virtual navigation',vo2max:'Fitness estimation',fantasy_football:'Fantasy football',shift:'Wearable data drift',gaze:'Gaze estimation',navigation:'Spatial regression',mixtures:'Gaussian mixtures',exercise:'Exercise trial',states:'Brain connectivity','tuning-curves':'Tuning curves','face-memory-task':'Face memory',reminders:'Study reminders','study-coordination':'Study app',infrastructure:'REDCap'};
-  for(const key of pages[index].split(' ').filter(Boolean)){
-   const a=document.createElement('a');a.href=key+'.html';a.textContent=titles[key]+' →';examples.append(a);
-  }
-  skillButtons.forEach((item,i)=>item.setAttribute('aria-pressed',String(index===i)));
-}
-if(skillButtons.length){
- showSkill(0);
- skillButtons.forEach((item,index)=>{
-   item.addEventListener('mouseenter',()=>{if(pinned===null)showSkill(index)});
-   item.addEventListener('focus',()=>{if(pinned===null)showSkill(index)});
-   item.addEventListener('click',event=>{
-      pinned=index;showSkill(index);
-      if(event.detail===0){const panel=document.querySelector('#skill-panel');panel.focus();panel.scrollIntoView({block:'nearest'});}
-      if(event.detail!==0)document.querySelector('#skill-panel').scrollIntoView({block:'nearest'});
-   });
+// All skill text and project links are in the homepage markup.
+(() => {
+ const section = document.querySelector('#skills');
+ if (!section) return;
+ const buttons = Array.from(section.querySelectorAll('.skill-logo'));
+ const panel = section.querySelector('#skill-panel');
+ const details = buttons.map(button => section.querySelector('#skill-'+button.dataset.skill));
+ const hover = matchMedia('(min-width: 900px) and (any-hover: hover) and (any-pointer: fine)');
+ const pop = section.querySelector('#skill-pop');
+ const [heading,body,links] = pop.children;
+ function render(i){
+  details.forEach((item,j)=>item.hidden=i!==j);
+  buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===i)));
+ }
+ let timer,active=null,scrolling=false;
+ const cancel=()=>clearTimeout(timer);
+ function hide(){cancel();pop.hidden=true;active=null;}
+ function leave(){cancel();timer=setTimeout(hide,150);}
+ function position(){
+  if(!active)return;
+  const r=active.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
+  if(r.bottom<=0||r.top>=innerHeight){hide();return;}
+  const right=r.right+9;
+  pop.style.left=(right+w<=document.documentElement.clientWidth-12?right:Math.max(12,r.left-w-9))+'px';
+  pop.style.top=Math.max(12,Math.min(innerHeight-h-12,r.top+(r.height-h)/2))+'px';
+ }
+ function preview(i){
+  cancel();active=buttons[i];render(i);
+  heading.textContent=details[i].querySelector('h3').textContent;
+  body.textContent=details[i].querySelector('p').textContent;
+  const examples=details[i].querySelector('.skill-links');
+  links.replaceChildren(...Array.from(examples.children,a=>a.cloneNode(true)));
+  pop.hidden=false;position();
+ }
+ buttons.forEach((button,i)=>{
+  button.addEventListener('pointerenter',e=>{if(!scrolling && hover.matches && e.pointerType!=='touch')preview(i);});
+  button.addEventListener('pointermove',e=>{
+   if(scrolling && hover.matches && e.pointerType!=='touch'){
+    scrolling=false;
+    preview(i);
+   }
+  });
+  button.addEventListener('pointerleave',leave);
+  button.addEventListener('focus',()=>{if(button.matches(':focus-visible')){hide();render(i);}});
+  button.addEventListener('click',e=>{
+   hide();render(i);
+   if(e.detail===0)panel.focus({preventScroll:true});
+   scrolling=true;
+   panel.scrollIntoView({block:'nearest'});
+  });
  });
- // Keep the last selected description visible so it can be read or followed.
- document.querySelector('#skills').addEventListener('keydown',event=>{
-   if(event.key==='Escape'&&pinned!==null){const previous=pinned;pinned=null;skillButtons[previous].focus();}
- });
-}
-
+ pop.addEventListener('pointerenter',cancel);
+ pop.addEventListener('pointerleave',leave);
+ pop.addEventListener('focusin',cancel);
+ pop.addEventListener('focusout',e=>{if(!pop.contains(e.relatedTarget))hide();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){
+  if(pop.contains(document.activeElement))active?.focus();
+  hide();
+  if(panel.contains(document.activeElement))buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.focus();
+ }});
+ window.addEventListener('scroll',position,{passive:true});
+ window.addEventListener('resize',hide);
+ hover.addEventListener('change',hide);
+ render(0);
+ section.querySelector('.skill-groups').hidden=false;
+ section.querySelector('.skill-instructions').hidden=false;
+})();
 const quotes=[["Magic is just what’s not yet been explained by science.", "Terry Pratchett"], ["Humans need fantasy to be human. To be the place where the falling angel meets the rising ape.", "Terry Pratchett"], ["The Guide is definitive. Reality is frequently inaccurate.", "Douglas Adams"], ["If the human brain were so simple that we could understand it, we would be so simple that we couldn’t.", "Emerson M. Pugh"], ["You are who you are not because of your memories. You are who you are because of the choices you make.", "Terry Pratchett"], ["Sometimes it's important to know when to stop. Sometimes it's important to know when not to stop.", "Terry Pratchett"]];
 let quoteIndex = 0, quoteTimer;
 const quoteToggle = document.querySelector('#quote-toggle');
@@ -54,27 +87,6 @@ if(quoteToggle){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)pauseQuotes();else rotateQuotes();
  quoteToggle.addEventListener('click',()=>quoteTimer?pauseQuotes():rotateQuotes());
  document.querySelector('#quote-next').addEventListener('click',()=>{nextQuote();if(quoteTimer){clearInterval(quoteTimer);rotateQuotes();}});
-}
-
-// The original site enlarged the hovered logo and faded the rest of the grid.
-// Keep that effect while retaining a persistent detail panel for touch and keyboard.
-const skillGrid = document.querySelector('.skill-groups');
-const skillOverlay = document.querySelector('#skill-overlay');
-if(skillGrid && skillOverlay){
- skillButtons.forEach((item,index)=>{
-  item.addEventListener('mouseenter',()=>{
-   if(pinned!==null || !matchMedia('(min-width: 951px) and (hover: hover)').matches)return;
-   const template=document.querySelector('#skill-'+index);
-   skillOverlay.querySelector('img').src=template.dataset.src;
-   skillOverlay.querySelector('h3').textContent=template.dataset.name;
-   skillOverlay.querySelector('p').textContent=template.content.textContent;
-   skillGrid.classList.add('previewing');
-  });
-  item.addEventListener('mouseleave',()=>skillGrid.classList.remove('previewing'));
-  item.addEventListener('click',()=>skillGrid.classList.remove('previewing'));
- });
- skillGrid.addEventListener('mouseleave',()=>skillGrid.classList.remove('previewing'));
- document.addEventListener('keydown',e=>{if(e.key==='Escape')skillGrid.classList.remove('previewing')});
 }
 
 (()=>{

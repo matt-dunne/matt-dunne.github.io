@@ -1,7 +1,7 @@
 // Load privacy controls and optional GA4 on pages using this shared file.
 ;(() => {
   const tag=document.createElement('script');
-  tag.src='/portfolio-analytics.js?v=source1';
+  tag.src='/portfolio-analytics.js?v=source2';
   document.head.append(tag);
 })();
 const filters = document.querySelector('.research-heading .filters');

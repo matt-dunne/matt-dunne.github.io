@@ -1,0 +1,23 @@
+/* Shared portfolio refinements */
+article .related-work{width:100%;margin:44px auto 0;padding:24px 0 0;border-top:1px solid #ccd6df}
+article .related-work h2{margin:0 0 10px;font:600 22px/1.35 system-ui,sans-serif;letter-spacing:-.4px;text-transform:none}
+article .related-work ul{list-style:none;padding:0;margin:0}
+article .related-work li{margin:0;padding:0;border-bottom:1px solid #dfe6ee}
+article .related-work a{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:54px;padding:12px 4px;text-decoration:none;color:#245382;font:600 17px/1.4 system-ui,sans-serif}
+article .related-work a:hover, article .related-work a:focus-visible{background:#f2f6fa;text-decoration:underline;text-underline-offset:4px}
+article .related-work a span{font-size:20px}
+article .related-work .all-work{margin-top:12px;font-size:15px;justify-content:flex-start}
+.gallery figure img{height:auto;display:block}
+#experience .career-art img[src="assets/parklab.png"]{max-width:82px;max-height:74px}
+#skill-preview{max-width:140px;justify-self:center}
+.research-figure img[src$="stimulus-masks.webp"]{max-width:645px;margin-inline:auto}
+.research-figure img[src$="foraging-trajectory.webp"]{max-width:569px;margin-inline:auto}
+@media(max-width:740px){
+.lantern{background-image:linear-gradient(180deg,#0f1b2240,#11151e25 38%,#1416195c 100%),url(pond-mobile.webp)}
+.pond{background-image:linear-gradient(0deg,#111b 0%,transparent 26%),url(pond-mobile.webp)}
+#experience .career-art img[src="assets/parklab.png"]{max-width:54px;max-height:49px}
+}
+@media(max-width:740px) and (min-resolution:1.5dppx){
+.research-figure img[src$="foraging-trajectory.webp"]{max-width:min(100%,325px)}
+}
+@media(max-width:740px){.quote-strip{background-image:linear-gradient(#18212988,#1821299e),url(pond-mobile.webp)}}

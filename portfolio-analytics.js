@@ -130,7 +130,7 @@
     .action:hover{background:#082e3b}:focus-visible{outline:3px solid #bc6518;outline-offset:2px}
     label{display:block;padding:8px 0}input{accent-color:#135265;width:17px;height:17px;vertical-align:middle}
     @media(max-width:420px){section{padding:12px;font-size:13px}.row{gap:5px}.action{padding:6px}.link{padding:5px}}
-    </style><div class="bar"><a href="/privacy.html">Privacy</a> · <button class="link" aria-expanded="false" aria-controls="choices">Analytics settings</button></div>
+    </style><div class="bar" role="region" aria-label="Privacy and analytics settings"><a href="/privacy.html">Privacy</a> · <button class="link" aria-expanded="false" aria-controls="choices">Analytics settings</button></div>
     <section id="choices" aria-label="Analytics choices" hidden>
     <button class="close" aria-label="Close without changing preferences">×</button>
     <div id="prompt"><p id="message"></p>

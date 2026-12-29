@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<link href="assets/favicon_brain.png" rel="icon"/><link href="style.css" rel="stylesheet"/><script defer="" src="site.js"></script><style>
+<link href="assets/favicon_brain.png" rel="icon"/><link href="style.css" rel="stylesheet"/><script defer="" src="site.js?v=14"></script><style>
 .fcplot{line-height:1.5;color:#294661;padding:20px;font-size:14px}
 .fcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;text-align:center;margin:2px 0 14px}
 .matrix{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;aspect-ratio:1;margin-top:9px;background:#fff}
@@ -54,8 +54,9 @@
   }
 }
 </script>
+<link rel="stylesheet" href="portfolio-updates.css">
 </head>
-<body id="home"><a class="skip" href="#main">Skip to content</a><header><nav><a class="logo" href="index.html"><img alt="Brain illustration" src="assets/favicon_brain.png" width="35"/>Matt Dunne</a>
+<body id="home"><a class="skip" href="#main">Skip to content</a><header><nav><a class="logo" href="index.html"><img alt="" src="brain-nav.svg" width="32" height="32"/>Matt Dunne</a>
 <div class="links"><a href="index.html#home">Home</a><a href="index.html#introText">About me</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#papers">Publications</a><a href="#contactMe">Contact</a></div><a class="btn" href="Matthew-Dunne-Resume.pdf">Resume <svg aria-hidden="true" height="13" viewbox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></nav></header>
 <main id="main"><article><a href="index.html#projects">← All projects</a><small>Computational neuroscience · Time series</small>
 <h1>Developing a dynamic functional connectivity pipeline</h1>
@@ -81,6 +82,6 @@
 <h2>Making the pipeline useful to a collaborator</h2>
 <p>I organized the analysis into parallel jobs on a high-performance computing cluster. Each job identified the available runs for a participant and saved the model outputs by participant and run. For each method, I exported state assignments alongside the corresponding window centers so my colleague could align them with an independently developed behavioral measure of attention.</p>
 <p>Because I fitted the models separately for each run, the same state label can refer to different connectivity patterns across runs. Comparing specific states requires matching those patterns first. Establishing whether a state reflects attention also requires testing it against behavior.</p>
-<a href="foraging.html">Related project · Building a world for a navigation experiment →</a>
-<hr/><a href="index.html#projects">Explore more projects →</a></article></main>
+
+<section class="related-work" aria-labelledby="related-title"><h2 id="related-title">Related projects</h2><ul><li><a href="foraging.html">Building a virtual foraging task in Python<span aria-hidden="true">→</span></a></li><li><a href="motion.html">Automated fMRI motion quality control<span aria-hidden="true">→</span></a></li><li><a href="gaze.html">Estimating gaze from fMRI<span aria-hidden="true">→</span></a></li></ul><a class="all-work" href="index.html#projects">View all projects <span aria-hidden="true">→</span></a></section></article></main>
 <footer id="contactMe"><section><small>Contact · Boston, MA</small><h2>Let’s talk.</h2><p>I’d love to hear from teams working on data science or applied research problems, particularly in health, technology and human behavior. I’m based in Boston and open to remote work.</p><div class="actions"><a href="mailto:matt.dunne14@gmail.com">matt.dunne14@gmail.com <svg aria-hidden="true" height="13" viewbox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a href="https://www.linkedin.com/in/matthew-dunne14/">LinkedIn <svg aria-hidden="true" height="13" viewbox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a href="https://github.com/matt-dunne">GitHub <svg aria-hidden="true" height="13" viewbox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a download="" href="Matthew-Dunne-Resume.pdf">Download resume ↓</a><a href="#home">Back to top ↑</a></div></section></footer></body></html>

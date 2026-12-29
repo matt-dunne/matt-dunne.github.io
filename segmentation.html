@@ -1,7 +1,46 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>When two tracings agree on volume but disagree on location | Matthew Dunne, PhD</title><meta content="When two tracings agree on volume but disagree on location. Data science and computational neuroscience portfolio of Matthew Dunne, Hartwell Fellow at Boston University." name="description"/><link href="assets/favicon_brain.png" rel="icon"/><link href="style.css" rel="stylesheet"/><script defer="" src="site.js"></script></head>
+<link href="assets/favicon_brain.png" rel="icon"/><link href="style.css" rel="stylesheet"/><script defer="" src="site.js"></script>
+<meta property="og:image" content="https://matthewdunnephd.com/assets/Matthew-Dunne-Social-Preview-1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Matthew Dunne, PhD, Data Scientist and Computational Neuroscientist, alongside a teal and copper network illustration of a brain.">
+<meta name="twitter:image" content="https://matthewdunnephd.com/assets/Matthew-Dunne-Social-Preview-1200.jpg">
+<!-- portfolio-seo:start -->
+<title>MRI Segmentation Reliability and Dice Similarity | Matthew Dunne, PhD</title>
+<link rel="canonical" href="https://matthewdunnephd.com/segmentation.html">
+<meta name="description" content="Two researchers can trace the same brain volume in different places. I measured how closely their tracings overlapped using Dice similarity.">
+<meta name="author" content="Matthew Dunne, PhD">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthewdunnephd.com/segmentation.html">
+<meta property="og:title" content="MRI Segmentation Reliability and Dice Similarity | Matthew Dunne, PhD">
+<meta property="og:description" content="Two researchers can trace the same brain volume in different places. I measured how closely their tracings overlapped using Dice similarity.">
+<meta property="og:site_name" content="Matthew Dunne, PhD">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MRI Segmentation Reliability and Dice Similarity | Matthew Dunne, PhD">
+<meta name="twitter:description" content="Two researchers can trace the same brain volume in different places. I measured how closely their tracings overlapped using Dice similarity.">
+<!-- portfolio-seo:end -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://matthewdunnephd.com/segmentation.html",
+  "name": "MRI Segmentation Reliability and Dice Similarity",
+  "description": "Two researchers can trace the same brain volume in different places. I measured how closely their tracings overlapped using Dice similarity.",
+  "isPartOf": {
+    "@id": "https://matthewdunnephd.com/#website"
+  },
+  "author": {
+    "@type": "Person",
+    "@id": "https://matthewdunnephd.com/#person",
+    "name": "Matthew Dunne",
+    "url": "https://matthewdunnephd.com/"
+  }
+}
+</script>
+</head>
 <body id="home"><a class="skip" href="#main">Skip to content</a><header><nav><a class="logo" href="index.html"><img alt="Brain illustration" src="assets/favicon_brain.png" width="35"/>Matt Dunne</a>
 <div class="links"><a href="index.html#home">Home</a><a href="index.html#introText">About me</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#papers">Publications</a><a href="#contactMe">Contact</a></div><a class="btn" href="Matthew-Dunne-Resume.pdf">Resume <svg aria-hidden="true" height="13" viewbox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></nav></header>
 <main id="main"><article><a href="index.html#projects">← All projects</a><small>Neuroimaging · Measurement reliability</small><h1>When two tracings agree on volume but disagree on location</h1><p class="lead">I developed analytical utilities to evaluate spatial agreement between independently labeled brain regions and the consistency of measurements made by different raters.</p><h2>Two meanings of agreement</h2><p>Two tracings of a brain region can have similar volumes but cover different anatomical locations. Volume alone therefore cannot establish whether raters agree on which voxels belong to a region.</p><figure class="research-figure"><img src="assets/dice-tracing-overlap.webp" width="1536" height="552" alt="Three aligned MRI views: rater A’s yellow tracing, rater B’s red tracing, and their combined masks with orange shared area and yellow and red disagreements" loading="lazy"/><figcaption><strong>TRACING OVERLAP · DICE SIMILARITY</strong><br/>The original tracing screenshots were aligned using their grayscale anatomical features. In the combined panel, yellow identifies labels from rater A only, red labels from rater B only, and orange their intersection. This is a visual illustration of overlap extracted from screenshots, not a volumetric reliability measurement.</figcaption></figure><h2>Choosing the measure to match the question</h2><p>For spatial agreement, I used the Dice similarity coefficient, which compares the shared voxels in two binary label maps with the total number of voxels in both maps.</p><div class="method-note" style="text-align:center"><strong>Dice(A, B) = 2 × |A ∩ B| / (|A| + |B|)</strong><br/>0 indicates no overlap; 1 indicates identical nonempty masks.</div><p>For measurements such as volumes derived from those labels, I used the intraclass correlation coefficient (ICC) to assess inter-rater reliability across cases. Together, these measures address related but distinct aspects of measurement quality.</p><h2>How I interpret the pair</h2><p>If a project depends on which voxels belong to a region, spatial overlap matters directly. If its outcome is a volume estimate, consistency across raters also deserves a separate check. For the study, the relevant comparison uses the full three-dimensional label maps.</p><hr/><a href="index.html#projects">Explore more projects →</a></article></main>

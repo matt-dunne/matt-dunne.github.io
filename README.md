@@ -2,7 +2,7 @@
 
 **Data Scientist & Computational Neuroscientist · Boston, MA**
 
-[Visit my portfolio](https://matthewdunnephd.com/) · [View my résumé](https://matthewdunnephd.com/Matthew-Dunne-Resume.pdf) · [Connect on LinkedIn](https://www.linkedin.com/in/matthew-dunne14/)
+[Visit my portfolio](https://matthewdunnephd.com/) · [View my résumé](https://matthewdunnephd.com/Matthew-Dunne-Resume.pdf) · [Connect on LinkedIn](https://www.linkedin.com/in/matthewdunnephd/)
 
 This repository contains the website where I share how I have approached research questions in my career, what I've learned from the data and the process, and some of the tools I built for myself and the people I've worked with.
 

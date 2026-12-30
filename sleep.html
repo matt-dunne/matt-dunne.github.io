@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport">
-<link href="assets/favicon_brain.png" rel="icon"><link href="style.css" rel="stylesheet"><script defer src="site.js?v=14"></script>
+<link href="assets/favicon_brain.png" rel="icon"><link href="style.css" rel="stylesheet"><script defer src="site.js?v=15"></script>
 <meta property="og:image" content="https://matthewdunnephd.com/assets/Matthew-Dunne-Social-Preview-1200.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -10,16 +10,16 @@
 <!-- portfolio-seo:start -->
 <title>Sleep-Wake Classification with Actigraphy | Matthew Dunne, PhD</title>
 <link rel="canonical" href="https://matthewdunnephd.com/sleep.html">
-<meta name="description" content="I trained a random forest on 231,000+ minutes of wearable data from 23 people and investigated why predictions differed from diaries around bedtime.">
+<meta name="description" content="I evaluated a random forest on 23 held-out participants, averaging 0.88 ROC AUC and 83% agreement with sleep diaries across leave-one-person-out folds.">
 <meta name="author" content="Matthew Dunne, PhD">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matthewdunnephd.com/sleep.html">
 <meta property="og:title" content="Sleep-Wake Classification with Actigraphy | Matthew Dunne, PhD">
-<meta property="og:description" content="I trained a random forest on 231,000+ minutes of wearable data from 23 people and investigated why predictions differed from diaries around bedtime.">
+<meta property="og:description" content="I evaluated a random forest on 23 held-out participants, averaging 0.88 ROC AUC and 83% agreement with sleep diaries across leave-one-person-out folds.">
 <meta property="og:site_name" content="Matthew Dunne, PhD">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sleep-Wake Classification with Actigraphy | Matthew Dunne, PhD">
-<meta name="twitter:description" content="I trained a random forest on 231,000+ minutes of wearable data from 23 people and investigated why predictions differed from diaries around bedtime.">
+<meta name="twitter:description" content="I evaluated a random forest on 23 held-out participants, averaging 0.88 ROC AUC and 83% agreement with sleep diaries across leave-one-person-out folds.">
 <!-- portfolio-seo:end -->
 <script type="application/ld+json">
 {
@@ -27,7 +27,7 @@
   "@type": "WebPage",
   "url": "https://matthewdunnephd.com/sleep.html",
   "name": "Sleep-Wake Classification with Actigraphy",
-  "description": "I trained a random forest on 231,000+ minutes of wearable data from 23 people and investigated why predictions differed from diaries around bedtime.",
+  "description": "I evaluated a random forest on 23 held-out participants, averaging 0.88 ROC AUC and 83% agreement with sleep diaries across leave-one-person-out folds.",
   "isPartOf": {
     "@id": "https://matthewdunnephd.com/#website"
   },
@@ -73,7 +73,7 @@
 <main id="main"><article><a class="back-link" href="index.html#projects">← All projects</a><small>Wearables · Supervised learning</small><h1>Estimating sleep windows from waist-worn activity</h1>
 <p class="lead">I trained a random forest to classify each minute of a participant’s day as sleep or wakefulness. I used over 231,000 minutes of activity counts from waist-worn ActiGraph monitors and matched them to sleep diaries from 23 participants.</p>
 <div class="result-strip"><div><b>231,000+</b><span>Diary-labeled observations</span></div><div><b>23</b><span>Participants</span></div><div><b>0.88</b><span>Mean ROC AUC</span></div><div><b>83%</b><span>Mean accuracy</span></div></div>
-<p class="method-note">I averaged the validation scores across participants so that people who wore their monitors longer had the same weight as everyone else.</p>
+<p class="method-note">I tested the model on one person at a time and averaged the scores across participants. Accuracy measures agreement with diary entries, which can include time spent awake in bed.</p>
 <h2>Matching activity counts to sleep diaries</h2>
 <p>I used pyActigraphy to read the activity counts from each ActiGraph .agd file and averaged them over one-minute intervals. For this analysis, I worked with the counts the device software produced from the accelerometer signal.</p>
 <p>I labeled each minute between the reported bedtime and rise time as sleep and the remaining minutes as wake. For nights that crossed midnight, I assigned the rise time to the following day. The diaries gave me a record of when participants were in bed, which could include time they spent awake.</p>
@@ -112,12 +112,12 @@
 </figure>
 <p>I’d like to see how well a simpler logistic regression model performs using the same validation procedure. I’d also compare it with gradient boosting and a model that accounts for the order of the observations.</p><h2>Testing generalization across people</h2>
 <p>If I randomly split the data by minute, I could end up training and testing on adjacent minutes from the same night. I wanted to know how well the model would perform for someone whose recordings it had never seen.</p>
-<p>I used leave-one-participant-out cross-validation. I trained the forest on 22 participants and tested it on the remaining participant, repeating the process until I had predictions for all 23.</p><div class="validation-strip"><div><b>One LOSO fold</b><span>Train on all remaining participants</span></div><div class="held-out"><b>Hold out one person</b><span>Predict every eligible minute for that person</span></div></div>
+<p>I used leave-one-participant-out cross-validation. I set aside one person’s entire recording, trained the model on everyone else and predicted each minute for the person I’d left out. I repeated that process for every participant.</p><div class="validation-strip"><div><b>One LOSO fold</b><span>Train on all remaining participants</span></div><div class="held-out"><b>Hold out one person</b><span>Predict every eligible minute for that person</span></div></div>
 <p>For each participant, I calculated accuracy from the predicted sleep and wake labels and ROC AUC from the estimated probabilities of sleep. I then averaged each metric across participants.</p>
 <h2>Disagreements around bedtime and waking</h2>
 <p>Of the minutes participants reported being in bed that the classifier labeled as wake, 43% fell within an hour of bedtime or waking.</p>
 <p>To account for the amount of time participants spent in those windows, I calculated the percentage of diary-labeled sleep minutes classified as wake separately inside and outside the windows.</p>
-<figure class="evidence"><small>Original research</small><h3>When did the classifier disagree with the diary?</h3><div class="result-row"><div>Within an hour of a transition<b>54%</b></div><div class="track"><div style="width:54%;background:#b56932"></div></div></div><div class="result-row"><div>Farther from a transition<b>26%</b></div><div class="track"><div style="width:26%;background:#317b79"></div></div></div><p><strong>2.1 times as often</strong> near diary-reported sleep and wake times.</p><figcaption>Share of diary-labeled sleep minutes classified as wake in held-out predictions. Each bar spans a scale of 0 to 100%.</figcaption></figure><p>I pooled the held-out predictions across participants and counted minutes in overlapping windows once. I kept all of those minutes in the overall evaluation. From the diaries alone, I couldn’t tell whether someone was still awake after going to bed or moving in their sleep.</p>
+<figure class="evidence"><small>Held-out validation · aggregate results</small><h3>When did the classifier disagree with the diary?</h3><div class="result-row"><div>Within an hour of a transition<b>54%</b></div><div class="track"><div style="width:54%;background:#b56932"></div></div></div><div class="result-row"><div>Farther from a transition<b>26%</b></div><div class="track"><div style="width:26%;background:#317b79"></div></div></div><p><strong>2.1 times as often</strong> near diary-reported sleep and wake times.</p><figcaption>Share of diary-labeled sleep minutes classified as wake in held-out predictions. Each bar spans a scale of 0 to 100%.</figcaption></figure><p>I pooled the held-out predictions across participants and counted minutes in overlapping windows once. I kept all of those minutes in the overall evaluation. Someone who goes to bed at 11 might spend the next half hour reading. If the model labels that time as awake, I count it as a disagreement with the diary. The diary alone can’t tell me whether the model was wrong.</p>
 <p>Before using the model to estimate sleep onset or duration, I’d check how complete the diaries were and compare the nightly estimates with participants’ reports. <a href="shift.html">See how I checked wearable recordings across semesters →</a></p>
 <h2>What I’d check next</h2>
 <ul class="method-list"><li>Audit diary completeness, interval coverage and nonwear before treating unlabeled minutes as wake.</li><li>Compare participant-level performance with simpler activity-threshold and established actigraphy baselines.</li><li>Compare nightly sleep duration, onset and offset estimates.</li><li>Evaluate probability calibration and test changes to temporal features on held-out participants; an independent physiological reference would be needed to establish physiological sleep accuracy.</li></ul>

@@ -49,10 +49,10 @@
     return {cf:false,ga:false,ask:true};
   }
   const demos=['vo2max-demo','btact-calculator-demo','study-coordination-demo'];
-  const demo=demos.includes(page);
+  if(demos.includes(page))return;
   const projects='3dbrain cognition exercise face-memory-task fantasy_football foraging gaze gf_food infrastructure mapping mixtures motion navigation reminders segmentation shift sleep states study-coordination tuning-curves vaccine vo2max'.split(' ');
   const ads={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
-  let live=false,started=false,finished=false;
+  let live=false;
   function gtag(){window.dataLayer.push(arguments)}
   function track(name,params={}){
     if(live)gtag('event',name,{send_to:id,...params});
@@ -209,23 +209,16 @@
   window.addEventListener('storage',e=>{if(!e.key||e.key===key){local=null;apply()}});
   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
   apply();
-  function start(){
-    if(live && demo && !started){started=true;track('demo_start',{demo_name:page})}
-  }
-  if(demo){
-    document.addEventListener('input',e=>{if(e.isTrusted && e.target!==host)start()},true);
-    document.addEventListener('md-demo-complete',()=>{
-      if(live&&!finished){start();finished=true;track('demo_complete',{demo_name:page})}
-    });
-  }
   document.addEventListener('click',e=>{
     if(!live||e.target===host)return;
     const el=e.target.closest('a,button');if(!el)return;
-    if(demo && el.tagName==='BUTTON' && !['reset','clear'].includes(el.id))start();
+
     const filter=el.dataset.filter;
     if(['all','health','brain','models','systems'].includes(filter))track('project_filter',{filter_name:filter});
     if(el.tagName!=='A')return;
     const u=new URL(el.href,location.href);
+    const target=u.pathname.split('/').pop().replace(/\.html$/,'');
+    if(u.origin===location.origin&&demos.includes(target))track('demo_open',{demo_name:target});
     const area=el.closest('header,nav')?'navigation':el.closest('footer')?'footer':el.closest('#introText')?'intro':el.closest('#experience')?'experience':el.closest('.lantern')?'hero':'body';
     if(u.pathname.endsWith('/Matthew-Dunne-Resume.pdf'))track('resume_click',{link_area:area});
     else if(u.protocol==='mailto:')track('email_click',{link_area:area});

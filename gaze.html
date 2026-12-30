@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport">
-<link href="assets/favicon_brain.png" rel="icon"><link href="style.css" rel="stylesheet"><script defer src="site.js?v=14"></script>
+<link href="assets/favicon_brain.png" rel="icon"><link href="style.css" rel="stylesheet"><script defer src="site.js?v=15"></script>
 <meta property="og:image" content="https://matthewdunnephd.com/assets/Matthew-Dunne-Social-Preview-1200.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -10,16 +10,16 @@
 <!-- portfolio-seo:start -->
 <title>Calibrating DeepMReye for fMRI Gaze Estimation | Matthew Dunne, PhD</title>
 <link rel="canonical" href="https://matthewdunnephd.com/gaze.html">
-<meta name="description" content="I calibrated DeepMReye with eye-tracking data from eight participants. Gaze estimation error fell by 55% on held-out participants.">
+<meta name="description" content="I calibrated DeepMReye using eight people with eye-tracking data. Held-out spatial RMSE fell from 4.79° to 2.18°. The example gaze traces are simulated.">
 <meta name="author" content="Matthew Dunne, PhD">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matthewdunnephd.com/gaze.html">
 <meta property="og:title" content="Calibrating DeepMReye for fMRI Gaze Estimation | Matthew Dunne, PhD">
-<meta property="og:description" content="I calibrated DeepMReye with eye-tracking data from eight participants. Gaze estimation error fell by 55% on held-out participants.">
+<meta property="og:description" content="I calibrated DeepMReye using eight people with eye-tracking data. Held-out spatial RMSE fell from 4.79° to 2.18°. The example gaze traces are simulated.">
 <meta property="og:site_name" content="Matthew Dunne, PhD">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Calibrating DeepMReye for fMRI Gaze Estimation | Matthew Dunne, PhD">
-<meta name="twitter:description" content="I calibrated DeepMReye with eye-tracking data from eight participants. Gaze estimation error fell by 55% on held-out participants.">
+<meta name="twitter:description" content="I calibrated DeepMReye using eight people with eye-tracking data. Held-out spatial RMSE fell from 4.79° to 2.18°. The example gaze traces are simulated.">
 <!-- portfolio-seo:end -->
 <script type="application/ld+json">
 {
@@ -27,7 +27,7 @@
   "@type": "WebPage",
   "url": "https://matthewdunnephd.com/gaze.html",
   "name": "Calibrating DeepMReye for fMRI Gaze Estimation",
-  "description": "I calibrated DeepMReye with eye-tracking data from eight participants. Gaze estimation error fell by 55% on held-out participants.",
+  "description": "I calibrated DeepMReye using eight people with eye-tracking data. Held-out spatial RMSE fell from 4.79° to 2.18°. The example gaze traces are simulated.",
   "isPartOf": {
     "@id": "https://matthewdunnephd.com/#website"
   },
@@ -54,7 +54,7 @@
 <main id="main"><article><a class="back-link" href="index.html#projects">← All projects</a><small>Neuroimaging · Deep learning applications · Model calibration</small><h1>Estimating gaze from MRI</h1>
 <p class="lead">We collected eye-tracking data from eight participants during our virtual navigation experiment. I used those recordings to calibrate and evaluate DeepMReye, a pretrained model that estimates where someone is looking from their MRI scans.</p>
 <div class="result-strip"><div><b>8 → 32</b><span>Analyzable participants</span></div><div><b>18,864</b><span>Paired observations across 79 runs</span></div><div><b>55%</b><span>Reduction in held-out spatial RMSE</span></div></div>
-<h2>How much did calibration help?</h2><p>I held out all runs from one person at a time and compared the predictions with their EyeLink measurements. Across the eight participants, pooled two-dimensional root mean square error fell from <strong>4.79° to 2.18°</strong> of visual angle, a reduction of about 55%.</p><p>With the calibrated model, I could include 32 participants in the gaze analysis. Only the original eight had eye-tracking data I could use for validation.</p><figure class="evidence"><small>Original research</small><h3>Gaze estimation error fell by 55%</h3><div class="result-row"><div>Before calibration<b>4.79°</b></div><div class="track"><div style="width:95.8%;background:#77879a"></div></div></div><div class="result-row"><div>After calibration<b>2.18°</b></div><div class="track"><div style="width:43.6%;background:#287c75"></div></div></div><h3>Participants available for analysis</h3><div class="people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="legend"><b>8 with eye tracking</b><b>24 additional participants</b></div><p>8 → 32 participants available for gaze analysis</p><figcaption>Spatial RMSE in degrees of visual angle on a 0° to 5° scale. Only the eight participants with EyeLink recordings contributed to validation.</figcaption></figure><p class="method-note">The figures and comparison table below use simulated recordings to illustrate the method. They are separate from the study result above.</p>
+<h2>How much did calibration help?</h2><p>I held out all runs from one person at a time and compared the predictions with their EyeLink measurements. Across the eight participants, pooled two-dimensional root mean square error fell from <strong>4.79° to 2.18°</strong> of visual angle, a reduction of about 55%.</p><p>With the calibrated model, I could include 32 participants in the gaze analysis. Only the original eight had eye-tracking data I could use for validation.</p><figure class="evidence"><small>Held-out validation · aggregate results</small><h3>Gaze estimation error fell by 55%</h3><div class="result-row"><div>Before calibration<b>4.79°</b></div><div class="track"><div style="width:95.8%;background:#77879a"></div></div></div><div class="result-row"><div>After calibration<b>2.18°</b></div><div class="track"><div style="width:43.6%;background:#287c75"></div></div></div><h3>Participants available for analysis</h3><div class="people"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="legend"><b>8 with eye tracking</b><b>24 additional participants</b></div><p>8 → 32 participants available for gaze analysis</p><figcaption>Spatial RMSE in degrees of visual angle on a 0° to 5° scale. Only the eight participants with EyeLink recordings contributed to validation.</figcaption></figure><p class="method-note">I used simulated recordings for the plots and comparison table below. The validation scores above come from the eight people with eye-tracking data.</p>
 <h2>Matching EyeLink measurements to MRI scans</h2>
 <p>DeepMReye estimates gaze from the MRI signal around the eyes. I used the published network’s predictions as the starting point for my calibration.</p>
 <p>EyeLink recorded gaze in screen pixels, and DeepMReye estimated it in degrees of visual angle. I used the scanner triggers in each EyeLink file to average gaze over each two-second interval between scans (TR). I then converted the pixel coordinates to degrees using the dimensions of the display.</p>
@@ -70,7 +70,7 @@
 </tbody></table></div>
 <div class="formula-box"><b>Joint model</b><p>zₓ = (decoded X − participant mean X) / participant SD X</p><p>zᵧ = (decoded Y − participant mean Y) / participant SD Y</p><p>Predicted X = β₀ + β₁zₓ + β₂zᵧ</p><p>Predicted Y = γ₀ + γ₁zₓ + γ₂zᵧ</p><small>Coefficients are learned independently for each output using only training participants' paired reference labels.</small></div>
 <h2>Validation across participants</h2>
-<p>I used leave-one-participant-out cross-validation to compare the three approaches. Each time, I fit the regression coefficients using seven participants and applied them to every run from the eighth.</p>
+<p>I used leave-one-participant-out cross-validation to compare the three approaches. Each time, I fit the regression on everyone except one person and tested it on all of that person’s runs.</p>
 <p>I standardized each participant’s estimates using their full recording, including the recording from the person I held out. I didn’t use that person’s EyeLink measurements for calibration. For real-time use, I’d need to estimate the mean and standard deviation from earlier observations or use a fixed reference.</p>
 <h2>Visualizing the calibration with synthetic data</h2>
 <p>I simulated ten runs of 240 observations for each of eight people, giving me 19,200 paired samples. I varied the offset and scale by person, added noise and allowed each coordinate to influence the other. I repeated the same validation procedure using only simulated data and fit all coefficients from scratch.</p>

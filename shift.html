@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<link href="assets/favicon_brain.png" rel="icon"/><link href="style.css" rel="stylesheet"/><script defer="" src="site.js?v=14"></script>
+<link href="assets/favicon_brain.png" rel="icon"/><link href="style.css" rel="stylesheet"/><script defer="" src="site.js?v=15"></script>
 <meta property="og:image" content="https://matthewdunnephd.com/assets/Matthew-Dunne-Social-Preview-1200.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -11,16 +11,16 @@
 <!-- portfolio-seo:start -->
 <title>Distribution Shift in Wearable Sensor Data | Matthew Dunne, PhD</title>
 <link rel="canonical" href="https://matthewdunnephd.com/shift.html">
-<meta name="description" content="I assessed 1.4 million minutes of wearable data from 93 participants using PCA, UMAP, permutation tests and participant-level validation.">
+<meta name="description" content="How I tested wearable features for changes between semesters, with simulated examples of paired tests, PCA, UMAP and participant-level validation.">
 <meta name="author" content="Matthew Dunne, PhD">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matthewdunnephd.com/shift.html">
 <meta property="og:title" content="Distribution Shift in Wearable Sensor Data | Matthew Dunne, PhD">
-<meta property="og:description" content="I assessed 1.4 million minutes of wearable data from 93 participants using PCA, UMAP, permutation tests and participant-level validation.">
+<meta property="og:description" content="How I tested wearable features for changes between semesters, with simulated examples of paired tests, PCA, UMAP and participant-level validation.">
 <meta property="og:site_name" content="Matthew Dunne, PhD">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Distribution Shift in Wearable Sensor Data | Matthew Dunne, PhD">
-<meta name="twitter:description" content="I assessed 1.4 million minutes of wearable data from 93 participants using PCA, UMAP, permutation tests and participant-level validation.">
+<meta name="twitter:description" content="How I tested wearable features for changes between semesters, with simulated examples of paired tests, PCA, UMAP and participant-level validation.">
 <!-- portfolio-seo:end -->
 <script type="application/ld+json">
 {
@@ -28,7 +28,7 @@
   "@type": "WebPage",
   "url": "https://matthewdunnephd.com/shift.html",
   "name": "Distribution Shift in Wearable Sensor Data",
-  "description": "I assessed 1.4 million minutes of wearable data from 93 participants using PCA, UMAP, permutation tests and participant-level validation.",
+  "description": "How I tested wearable features for changes between semesters, with simulated examples of paired tests, PCA, UMAP and participant-level validation.",
   "isPartOf": {
     "@id": "https://matthewdunnephd.com/#website"
   },
@@ -55,12 +55,12 @@
 <main id="main"><article><a href="index.html#projects">← All projects</a>
 <small>Wearables · Machine learning validation · Longitudinal analysis</small>
 <h1>Investigating distribution shift in wearable data</h1>
-<p class="lead">I had over 1.4 million minutes of activity data from 93 participants, including many recordings without sleep diaries. I used those recordings to examine how much the inputs to my sleep classifier varied from person to person and whether they changed between semesters.</p>
-<div class="result-strip"><div><b>1.4M+</b><span>Minutes of activity data</span></div><div><b>93</b><span>Participants in the representation analysis</span></div><div><b>11</b><span>Features compared</span></div><div><b>10,000</b><span>Default permutations for statistical comparisons</span></div></div>
-<h2>What changed between semesters?</h2><p>Of the 93 participants, 47 wore an activity monitor in both semesters. I compared 11 features within those 47 people. After correcting for multiple comparisons, the only statistically significant difference was a small increase in the proportion of minutes recorded on weekends in the second semester (Benjamini–Hochberg adjusted q = 0.0033).</p>
-<figure class="research-figure"><img src="assets/semester-paired-features.svg" width="710" height="495" loading="lazy" alt="The proportion of minutes recorded on weekends increased by 0.0175 standardized units (95% bootstrap interval 0.0088 to 0.0273). Only this change met the adjusted significance threshold."><figcaption><strong>ORIGINAL ANALYSIS · 47 PAIRED PARTICIPANTS</strong><br>Each dot shows the mean change across participants. The lines show individual 95% bootstrap intervals. I used separate paired sign-flip tests and corrected their p-values across all 11 features. That’s why some intervals exclude zero even though only the weekend share met the adjusted threshold of q &lt; 0.05.</figcaption></figure><p>We asked participants to wear the monitor for a week. Seven full days include two weekend days regardless of when the recording starts. Some first-semester recordings may have included an eighth day. An extra weekday would lower the weekend share from 2 in 7 days to 2 in 8, while an extra weekend day would raise it to 3 in 8.</p>
-<p>I’d check the recording lengths and repeat the comparison using the same seven-day window in both semesters. I’d also rerun the analysis without the calendar features. The difference in weekend coverage alone tells me little about whether the classifier became less accurate.</p>
-<p class="method-note">The remaining figures use synthetic recordings to illustrate the methods. Their sample sizes and results are illustrative.</p><h2>Recordings without sleep diaries</h2>
+<p class="lead">I wanted to know how well the activity patterns I used to train my sleep classifier represented the rest of the study. I compared recordings across people and looked for changes when the same person wore the monitor again the following semester.</p>
+<p class="method-note"><strong>About the examples</strong> · All figures and numerical results on this page come from simulations. I used separate examples to illustrate different parts of the analysis.</p>
+<h2>Could I pick up a change in just one feature?</h2>
+<p>I simulated semester-to-semester differences for 30 people across 11 features. I added 0.32 standardized units to one of them, the variability of activity over five minutes. I left the other ten with random variation alone.</p><figure class="research-figure"><img src="assets/simulated-feature-shift.svg" width="710" height="495" loading="lazy" alt="Only five-minute activity variability passed the adjusted significance threshold in this simulation."><figcaption><strong>SYNTHETIC DATA · 30 SIMULATED PAIRS</strong><br>Dots show average differences and lines show 95% bootstrap intervals. I used 10,000 paired sign flips to test each feature and adjusted for all 11 comparisons using the Benjamini-Hochberg procedure.</figcaption></figure><p>In this simulation, the test picked out the feature I changed. The estimated increase was 0.32 standardized units (95% bootstrap interval 0.23 to 0.41, adjusted q = 0.0011). To find out whether that change affected sleep predictions, I’d need sleep diaries from both semesters.</p>
+<p>One thing I check is how much time each recording covers. Every complete week includes two weekend days. An eighth day can change the mix, so I’d repeat the comparison using the same seven-day window for everyone.</p>
+<h2>Recordings without sleep diaries</h2>
 <p>I trained the sleep classifier using movement data from waist-worn ActiGraph monitors and labels from sleep diaries. For recordings without diaries, I could still check for covariate shift by comparing the distributions of the features I used to train the model.</p>
 
 <div class="method-flow"><div><b>Recording checks</b><span>Missing data and duplicate minutes</span></div><div><b>PCA and UMAP</b><span>Activity patterns across recordings</span></div><div><b>Paired comparisons</b><span>Differences within and across participants</span></div><div><b>Sleep diary comparisons</b><span>Disagreements near bedtime and waking</span></div></div>

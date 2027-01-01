@@ -10,7 +10,7 @@ This repository contains the website where I share how I have approached researc
 
 | Project | What I worked on |
 | --- | --- |
-| [Estimating sleep from wearable data](https://matthewdunnephd.com/sleep.html) | I trained a random forest on 231,000+ minutes of wearable activity data from 23 people. Holding out one person at a time, I measured a mean ROC AUC of 0.88 and 83% mean agreement with sleep diaries. |
+| [Sleep-wake classification from raw accelerometry](https://matthewdunnephd.com/sleep.html) | I built and verified a count-free raw accelerometry pipeline, engineered 63 predictors and evaluated a logistic regression classifier across 21 held-out participants (0.961 mean ROC AUC against diaries on 104 eligible days). |
 | [Estimating gaze from MRI](https://matthewdunnephd.com/gaze.html) | I calibrated DeepMReye against eye-tracking measurements from eight people. Spatial RMSE fell from 4.79° to 2.18° on held-out participants, and I could estimate gaze for 32 people. |
 | [Checking for distribution shift](https://matthewdunnephd.com/shift.html) | I compared repeated recordings within people and tested whether a model could identify the semester from activity features. The example uses synthetic data. |
 | [Tracking changes in brain connectivity](https://matthewdunnephd.com/states.html) | For a collaborative study of attention, I built a Python pipeline to identify recurring patterns of brain connectivity and track when they changed during a scan. |

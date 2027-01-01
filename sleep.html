@@ -9,26 +9,26 @@
 <meta name="twitter:image:alt" content="Activity timeline with sun, clock and moon">
 <meta name="twitter:image" content="https://matthewdunnephd.com/assets/social/sleep.jpg">
 <!-- portfolio-seo:start -->
-<title>Sleep-Wake Classification with Actigraphy | Matthew Dunne, PhD</title>
+<title>Sleep-wake classification from raw accelerometry | Matthew Dunne, PhD</title>
 <link rel="canonical" href="https://matthewdunnephd.com/sleep.html">
-<meta name="description" content="I evaluated a random forest on 23 held-out participants, averaging 0.88 ROC AUC and 83% agreement with sleep diaries across leave-one-person-out folds.">
+<meta name="description" content="I developed and verified a count-free raw accelerometry pipeline, engineered 63 predictors and evaluated sleep-wake classification against diary labels across held-out participants.">
 <meta name="author" content="Matthew Dunne, PhD">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://matthewdunnephd.com/sleep.html">
-<meta property="og:title" content="Sleep-Wake Classification with Actigraphy | Matthew Dunne, PhD">
-<meta property="og:description" content="I evaluated a random forest on 23 held-out participants, averaging 0.88 ROC AUC and 83% agreement with sleep diaries across leave-one-person-out folds.">
+<meta property="og:title" content="Sleep-wake classification from raw accelerometry | Matthew Dunne, PhD">
+<meta property="og:description" content="I developed and verified a count-free raw accelerometry pipeline, engineered 63 predictors and evaluated sleep-wake classification against diary labels across held-out participants.">
 <meta property="og:site_name" content="Matthew Dunne, PhD">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sleep-Wake Classification with Actigraphy | Matthew Dunne, PhD">
-<meta name="twitter:description" content="I evaluated a random forest on 23 held-out participants, averaging 0.88 ROC AUC and 83% agreement with sleep diaries across leave-one-person-out folds.">
+<meta name="twitter:title" content="Sleep-wake classification from raw accelerometry | Matthew Dunne, PhD">
+<meta name="twitter:description" content="I developed and verified a count-free raw accelerometry pipeline, engineered 63 predictors and evaluated sleep-wake classification against diary labels across held-out participants.">
 <!-- portfolio-seo:end -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "url": "https://matthewdunnephd.com/sleep.html",
-  "name": "Sleep-Wake Classification with Actigraphy",
-  "description": "I evaluated a random forest on 23 held-out participants, averaging 0.88 ROC AUC and 83% agreement with sleep diaries across leave-one-person-out folds.",
+  "name": "Sleep-wake classification from raw accelerometry",
+  "description": "I developed and verified a count-free raw accelerometry pipeline, engineered 63 predictors and evaluated sleep-wake classification against diary labels across held-out participants.",
   "isPartOf": {
     "@id": "https://matthewdunnephd.com/#website"
   },
@@ -41,86 +41,211 @@
 }
 </script>
 <link rel="stylesheet" href="portfolio-updates.css">
-<link href="figure-viewer.css" rel="stylesheet">
-<script defer src="figure-viewer.js?v=2"></script>
 <style>
-:is(#sleep-forest,.reader-content .rf-expanded) {font:normal 16px/1.5 "Open Sans",sans-serif;color:#233c54;padding:clamp(15px,3vw,26px)}
-:is(#sleep-forest,.reader-content .rf-expanded) small {margin:0;display:block;letter-spacing:.075em;text-transform:uppercase;font-size:11px}
-:is(#sleep-forest,.reader-content .rf-expanded) h3 {margin:7px 0 10px;letter-spacing:-.02em}
-:is(#sleep-forest,.reader-content .rf-expanded) .rf-input {margin:0 0 18px;font-size:16px;line-height:1.55}
-.rf-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.rf-tree {border:1px solid #d8e2eb;border-radius:8px;background:#fff;padding:12px 8px 14px;text-align:center}
-.rf-tree b {font-size:14px;color:#466381}
-.rf-tree svg {width:100%;display:block;max-width:174px;margin:7px auto 10px}
-.rf-tree .rf-feature {font-size:14px;line-height:1.35;min-height:2.7em;display:grid;align-items:center}
-.rf-tree .rf-score {font-weight:700;font-size:17px;margin-top:7px;color:var(--route)}
-.rf-lines {display:block;width:100%;height:26px}
-.rf-mean {background:#e1f1ee;border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 18px;margin-bottom:16px;color:#165552}
-.rf-mean b {font-size:19px}
-:is(#sleep-forest,.reader-content .rf-expanded) figcaption {margin:0;font-size:14px}
-@media(max-width:740px){
- .rf-grid {grid-template-columns:1fr;gap:8px}
- .rf-tree {display:grid;grid-template-columns:34% 1fr;text-align:left;gap:3px 10px;padding:10px 12px}
- .rf-tree svg {grid-row:1 / 4;grid-column:1;margin:auto;max-width:134px}
- .rf-tree .rf-feature {min-height:0}
- .rf-tree .rf-score {margin:0}
- .rf-lines {display:none}
- .rf-mean {margin-top:10px;flex-direction:column;gap:3px;padding:10px 5px;font-size:14px}
-}
+.raw-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0 0 14px}.raw-metrics b{display:block;font-size:clamp(1.65rem,4vw,2.35rem);line-height:1.1;color:#193950;letter-spacing:-.04em}.raw-metrics span{display:block;font-size:.85rem;margin-top:6px}.raw-figure{margin:24px 0 28px}.raw-figure img{display:block;width:100%;height:auto;background:white;border:1px solid #cddde2;border-radius:8px}.raw-figure figcaption{font-size:.9rem;line-height:1.5;margin:8px 0;color:inherit}.raw-figure img{max-width:100%}
+
+.sw-demo,.sw-score,.sw-table{margin:26px 0;padding:clamp(16px,3vw,28px);border:1px solid #cddde2;border-radius:14px;background:#f5f9fa;color:#193950;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.sw-head,.sw-legend,.sw-hours{display:flex;justify-content:space-between;align-items:center}
+.sw-head b,.sw-score>b{font-size:19px;letter-spacing:-.02em}
+.sw-head span{font-size:12px;text-transform:uppercase;letter-spacing:.09em}
+.sw-legend{justify-content:start;gap:20px;font-size:14px;margin:16px 0 22px}
+.sw-legend span:before{display:inline-block;content:"";width:11px;height:11px;border-radius:3px;margin-right:7px;background:#285277}
+.sw-legend span+span:before{background:#ebba72}
+.sw-demo{--marker:50%;--left:88px}
+.sw-day,.sw-row{display:grid;align-items:center;grid-template-columns:var(--left) 1fr;font-weight:600;margin:9px 0;font-size:14px}
+.sw-day div{position:relative;height:26px;border-radius:5px;background:linear-gradient(90deg,#285277 var(--rise),#ebba72 var(--rise))}
+.sw-day i{position:absolute;left:var(--marker);top:-4px;height:34px;border-radius:4px;width:3px;transform:translateX(-50%);background:#122c3e;box-shadow:0 0 0 2px white}
+.sw-hours{margin:0 0 22px var(--left);font-size:13px;line-height:1;position:relative;height:16px}
+.sw-hours span{position:absolute;transform:translateX(-50%)}
+.sw-hours span:nth-child(2){left:25%}.sw-hours span:nth-child(3){left:50%}.sw-hours span:nth-child(4){left:75%}.sw-hours span:last-child{right:-7px;transform:none}
+.sw-demo label,.sw-table label{display:block;font-weight:650}
+.sw-demo input{display:block;width:100%;accent-color:#126661;cursor:pointer;margin:10px 0;height:28px}
+#sw-answer,#sw-note{font-size:15px;color:#194e55}
+.sw-score{background:white}
+.sw-row{grid-template-columns:120px 1fr 52px;gap:12px;margin:18px 0}
+.sw-row div{height:13px;border-radius:4px;background:#edf1f4}
+.sw-row i{display:block;height:100%;background:#778a9b;border-radius:4px}
+.sw-row+.sw-row i{background:#35638b}.sw-row+.sw-row+.sw-row i{background:#12746a}
+.sw-row b{text-align:right}
+.sw-caption{font-size:14px;color:#465e6d;line-height:1.55;margin-top:15px}
+.sw-table select{border:1px solid #97b1be;border-radius:6px;background:white;color:inherit;font:inherit;margin:12px 0 8px;padding:10px;width:100%}
+.sw-table table{margin:10px 0 16px;width:100%;border-collapse:collapse;font:inherit}
+.sw-table th,.sw-table td{text-align:right;padding:10px 3px;border-bottom:1px solid #cfdbdf;vertical-align:middle}
+.sw-table th:first-child{text-align:left;width:34%}.sw-table thead th{font-size:14px;line-height:1.25}
+.sw-methods summary{cursor:pointer;font-weight:700}.sw-methods p{font-size:16px}
+.sw-download{font-weight:650}
+@media(max-width:530px){.sw-demo{--left:70px}.sw-head b,.sw-score>b{font-size:16px}.sw-head span{font-size:10px}.sw-table select{font-size:13px;padding:10px 4px}.sw-table table,.sw-table thead th{font-size:13px}.sw-row{grid-template-columns:99px 1fr 45px;gap:6px;font-size:13px}.sw-day{font-size:13px}.sw-table{padding:13px}.sw-table th:first-child{width:30%}}
+.sw-demo input{width:calc(100% - var(--left) + 16px);margin-left:calc(var(--left) - 8px)}
+.sw-demo label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.timing-row{display:grid;grid-template-columns:145px 1fr 65px;align-items:center;gap:10px;font-size:15px;margin:19px 0}.timing-row b{text-align:right}.timing-row div{height:14px;background:#eaf0f4;border-radius:3px}.timing-row i{display:block;height:100%;background:#41688c;border-radius:3px}.timing-row:first-of-type i{background:#137669}.timing-details .sw-table{padding:0;border:0;background:transparent}.timing-details td,.timing-details th{font-variant-numeric:tabular-nums}
+@media(max-width:560px){.timing-row{grid-template-columns:1fr 68px;gap:5px}.timing-row div{grid-column:1/-1;grid-row:2}.timing-details .sw-table th,.timing-details .sw-table td{font-size:12px;padding:8px 2px}.timing-details{padding:12px}}
+
+@media(max-width:420px){.raw-metrics{gap:8px}.raw-metrics b{font-size:1.45rem}.raw-metrics span{font-size:.75rem}.raw-results th,.raw-results td{padding:8px 2px;font-size:12px}}
+.predictor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.predictor-grid>div{border-left:2px solid #abc9d1;padding-left:10px;min-width:0}.predictor-grid b{display:block;font-size:1.5rem;line-height:1.2}.predictor-grid span{display:block;font-size:.85rem;margin-top:4px;overflow-wrap:break-word}@media(max-width:420px){.predictor-grid{gap:6px}.predictor-grid>div{padding-left:5px}.predictor-grid span{font-size:.72rem}}
+.raw-results th:first-child{width:34%}.raw-results table{table-layout:fixed}.raw-results th,.raw-results td{overflow-wrap:break-word}.raw-results caption{text-align:left;font-weight:700;margin-bottom:8px}.raw-results .section-row th{padding-top:14px;color:#194e55;font-size:13px;text-align:left}
 </style>
 </head>
 <body id="home"><a class="skip" href="#main">Skip to content</a><header><nav><a class="logo" href="index.html"><img alt="" src="brain-nav.svg" width="32" height="32">Matt Dunne</a>
 <div class="links"><a href="index.html#home">Home</a><a href="index.html#introText">About me</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="index.html#papers">Publications</a><a href="contact.html">Contact</a></div><a class="btn" href="Matthew-Dunne-Resume.pdf">Resume <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a></nav></header>
-<main id="main"><article><a class="back-link" href="index.html#projects">← All projects</a><small>Wearables · Supervised learning</small><h1>Estimating sleep windows from waist-worn activity</h1>
-<p class="lead">I trained a random forest to classify each minute of a participant’s day as sleep or wakefulness. I used over 231,000 minutes of activity counts from waist-worn ActiGraph monitors and matched them to sleep diaries from 23 participants.</p>
-<div class="result-strip"><div><b>231,000+</b><span>Diary-labeled observations</span></div><div><b>23</b><span>Participants</span></div><div><b>0.88</b><span>Mean ROC AUC</span></div><div><b>83%</b><span>Mean accuracy</span></div></div>
-<p class="method-note">I tested the model on one person at a time and averaged the scores across participants. Accuracy measures agreement with diary entries, which can include time spent awake in bed.</p>
-<h2>Matching activity counts to sleep diaries</h2>
-<p>I used pyActigraphy to read the activity counts from each ActiGraph .agd file and averaged them over one-minute intervals. For this analysis, I worked with the counts the device software produced from the accelerometer signal.</p>
-<p>I labeled each minute between the reported bedtime and rise time as sleep and the remaining minutes as wake. For nights that crossed midnight, I assigned the rise time to the following day. The diaries gave me a record of when participants were in bed, which could include time they spent awake.</p>
-<div class="method-flow"><div><b>Raw Inputs</b><span>ActiGraph activity counts and sleep diaries</span></div><div><b>Label Generation</b><span>Minute-level sleep and wake labels</span></div><div><b>Feature Engineering</b><span>11 movement and temporal features</span></div><div><b>Model Validation</b><span>Leave-one-participant-out cross-validation</span></div></div>
-<h2>Activity and time of day</h2>
-<p>I originally used hour and minute as separate inputs, which put 11:59 p.m. and midnight at opposite ends of the scale. I switched to sine and cosine so those two minutes would be as close together as any other consecutive minutes.</p>
-<div class="data-table"><table><thead><tr><th>Signal</th><th>Features</th><th>Question</th></tr></thead><tbody>
-<tr><td>Intensity</td><td>Log-transformed activity and within-person percentile</td><td>How active is this minute for this person?</td></tr>
-<tr><td>Recent activity</td><td>Rolling mean and standard deviation over 5 and 30 minutes</td><td>Has movement been consistently low?</td></tr>
-<tr><td>Changes</td><td>First difference and count of minutes above the person’s 75th percentile in the last 5 minutes</td><td>Was there a sudden movement or a sustained burst?</td></tr>
-<tr><td>Timing</td><td>Sine and cosine of time of day, plus a weekend indicator</td><td>When in the daily and weekly routine did this happen?</td></tr></tbody></table></div>
-<p>I used each participant’s full recording to characterize their usual activity level. To make predictions in real time, I’d have to estimate that from the data available up to each minute.</p>
-<h2>Why a random forest?</h2>
-<p>I chose a random forest because I expected the relationship between movement and sleep to vary with the time of day. The model could learn that interaction directly from the training data.</p>
-<p>I trained 300 trees, used balanced class weights derived from the training labels and fixed the random seed for reproducibility. The classifier returns both a predicted class and an estimated probability of sleep.</p>
-<figure class="evidence" id="sleep-forest" aria-labelledby="rf-title">
-<small>Illustrative example · 3 trees</small>
-<h3 id="rf-title">How the forest classifies one minute</h3>
-<p class="rf-input">At 11:30 p.m., the participant has been still for five minutes after several bursts of activity earlier in the half hour.</p>
-<div class="rf-grid"><div class="rf-tree" style="--route:#226f6c"><b>Tree 1</b>
-<svg viewBox="0 0 180 92" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M25 78 47 45 68 78M47 45 90 12 133 45M112 78 133 45 155 78" stroke="#c9d5e0" stroke-width="2.5"/>
-<path d="M90 12 L47 45 L25 78" stroke="#226f6c" stroke-width="4"/><circle cx="90" cy="12" r="7" fill="#226f6c" stroke="#fff" stroke-width="2"/><circle cx="47" cy="45" r="7" fill="#226f6c" stroke="#fff" stroke-width="2"/><circle cx="133" cy="45" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/><circle cx="25" cy="78" r="9" fill="#226f6c" stroke="#fff" stroke-width="2"/><circle cx="68" cy="78" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/><circle cx="112" cy="78" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/><circle cx="155" cy="78" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/></svg>
-<div class="rf-feature">Low average activity<br>over 5 minutes</div><div class="rf-score">90% sleep</div></div><div class="rf-tree" style="--route:#226f6c"><b>Tree 2</b>
-<svg viewBox="0 0 180 92" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M25 78 47 45 68 78M47 45 90 12 133 45M112 78 133 45 155 78" stroke="#c9d5e0" stroke-width="2.5"/>
-<path d="M90 12 L133 45 L112 78" stroke="#226f6c" stroke-width="4"/><circle cx="90" cy="12" r="7" fill="#226f6c" stroke="#fff" stroke-width="2"/><circle cx="47" cy="45" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/><circle cx="133" cy="45" r="7" fill="#226f6c" stroke="#fff" stroke-width="2"/><circle cx="25" cy="78" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/><circle cx="68" cy="78" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/><circle cx="112" cy="78" r="9" fill="#226f6c" stroke="#fff" stroke-width="2"/><circle cx="155" cy="78" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/></svg>
-<div class="rf-feature">Little movement<br>late at night</div><div class="rf-score">80% sleep</div></div><div class="rf-tree" style="--route:#a45522"><b>Tree 3</b>
-<svg viewBox="0 0 180 92" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M25 78 47 45 68 78M47 45 90 12 133 45M112 78 133 45 155 78" stroke="#c9d5e0" stroke-width="2.5"/>
-<path d="M90 12 L47 45 L68 78" stroke="#a45522" stroke-width="4"/><circle cx="90" cy="12" r="7" fill="#a45522" stroke="#fff" stroke-width="2"/><circle cx="47" cy="45" r="7" fill="#a45522" stroke="#fff" stroke-width="2"/><circle cx="133" cy="45" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/><circle cx="25" cy="78" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/><circle cx="68" cy="78" r="9" fill="#a45522" stroke="#fff" stroke-width="2"/><circle cx="112" cy="78" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/><circle cx="155" cy="78" r="7" fill="#edf2f6" stroke="#bdccda" stroke-width="2"/></svg>
-<div class="rf-feature">High variability<br>over 30 minutes</div><div class="rf-score">40% sleep</div></div></div>
-<svg class="rf-lines" aria-hidden="true" viewBox="0 0 600 26" preserveAspectRatio="none"><path d="M98 0 V7 Q98 13 104 13 H496 Q502 13 502 7 V0 M300 0 V25" fill="none" stroke="#8299ac" stroke-width="1.6"/></svg>
-<div class="rf-mean"><span>(90% + 80% + 40%) ÷ 3 = <strong>70%</strong></span><b>Predicted class · Sleep</b></div>
-<figcaption>The third tree gives a lower estimate because it considers movement over a longer interval. The paths and probabilities are fictional. In my analysis, I averaged the sleep probabilities from all 300 trees.</figcaption>
-</figure>
-<p>I’d like to see how well a simpler logistic regression model performs using the same validation procedure. I’d also compare it with gradient boosting and a model that accounts for the order of the observations.</p><h2>Testing generalization across people</h2>
-<p>If I randomly split the data by minute, I could end up training and testing on adjacent minutes from the same night. I wanted to know how well the model would perform for someone whose recordings it had never seen.</p>
-<p>I used leave-one-participant-out cross-validation. I set aside one person’s entire recording, trained the model on everyone else and predicted each minute for the person I’d left out. I repeated that process for every participant.</p><div class="validation-strip"><div><b>One LOSO fold</b><span>Train on all remaining participants</span></div><div class="held-out"><b>Hold out one person</b><span>Predict every eligible minute for that person</span></div></div>
-<p>For each participant, I calculated accuracy from the predicted sleep and wake labels and ROC AUC from the estimated probabilities of sleep. I then averaged each metric across participants.</p>
-<h2>Disagreements around bedtime and waking</h2>
-<p>Of the minutes participants reported being in bed that the classifier labeled as wake, 43% fell within an hour of bedtime or waking.</p>
-<p>To account for the amount of time participants spent in those windows, I calculated the percentage of diary-labeled sleep minutes classified as wake separately inside and outside the windows.</p>
-<figure class="evidence"><small>Held-out validation · aggregate results</small><h3>When did the classifier disagree with the diary?</h3><div class="result-row"><div>Within an hour of a transition<b>54%</b></div><div class="track"><div style="width:54%;background:#b56932"></div></div></div><div class="result-row"><div>Farther from a transition<b>26%</b></div><div class="track"><div style="width:26%;background:#317b79"></div></div></div><p><strong>2.1 times as often</strong> near diary-reported sleep and wake times.</p><figcaption>Share of diary-labeled sleep minutes classified as wake in held-out predictions. Each bar spans a scale of 0 to 100%.</figcaption></figure><p>I pooled the held-out predictions across participants and counted minutes in overlapping windows once. I kept all of those minutes in the overall evaluation. Someone who goes to bed at 11 might spend the next half hour reading. If the model labels that time as awake, I count it as a disagreement with the diary. The diary alone can’t tell me whether the model was wrong.</p>
-<p>Before using the model to estimate sleep onset or duration, I’d check how complete the diaries were and compare the nightly estimates with participants’ reports. <a href="shift.html">See how I checked wearable recordings across semesters →</a></p>
-<h2>What I’d check next</h2>
-<ul class="method-list"><li>Audit diary completeness, interval coverage and nonwear before treating unlabeled minutes as wake.</li><li>Compare participant-level performance with simpler activity-threshold and established actigraphy baselines.</li><li>Compare nightly sleep duration, onset and offset estimates.</li><li>Evaluate probability calibration and test changes to temporal features on held-out participants; an independent physiological reference would be needed to establish physiological sleep accuracy.</li></ul>
+<main id="main"><article><a class="back-link" href="index.html#projects">← All projects</a><small>Wearables · Sleep and wake classification</small>
+<h1>Sleep-wake classification from raw accelerometry</h1>
+<p class="lead">I developed a pipeline to estimate sleep and wakefulness directly from raw three-axis accelerometer data, from processing the native recordings through feature engineering and model validation.</p>
+<p>I developed this as a professional development project with two practical research applications in mind. Some participants did not complete their sleep diaries, so I could use their accelerometer recordings to estimate sleep and wakefulness. I could also use the raw recordings to quantify movement during predicted sleep for future analyses of restlessness and cognition. My original classifier used minute-level activity counts from ActiGraph monitors. Moving to the native acceleration data allowed me to build the features myself, remove the dependency on proprietary activity counts and characterize short movements that were lost in the minute-level summaries.</p>
+<div class="sw-score"><div class="raw-metrics"><div><b>12.3M</b><span>Observed seconds</span></div><div><b>21</b><span>Participants</span></div><div><b>0.961</b><span>Mean diary ROC AUC</span></div></div><div class="sw-caption">204,995 retained minutes. Observed seconds do not imply confirmed wear throughout. Mean participant ROC AUC on 104 diary-eligible days.</div></div>
+<p><a class="sw-download" href="https://github.com/matt-dunne/sleep-wake-classification">View the raw accelerometry pipeline on GitHub ↗</a></p>
+<h2>From raw acceleration to minute-level features</h2>
+<p>I extracted 12 base acceleration features from each valid minute of the native GT3X recordings, including acceleration magnitude, within-second movement, variability and device orientation. To give the model temporal context, I calculated four additional summaries of every base feature: 5- and 30-minute backward- and forward-looking rolling means, each including the current minute. I also encoded time of day with sine and cosine and included an indicator for weekends.</p>
+<div class="sw-score predictor-breakdown"><b>63 predictors in the final logistic regression model</b><div class="predictor-grid"><div><b>12</b><span>Base acceleration features</span></div><div><b>48</b><span>Temporal summaries (12 × 4)</span></div><div><b>3</b><span>Timestamp features</span></div></div><div class="sw-caption">The raw-only model without timestamp information uses the 60 acceleration-derived predictors. The final model uses all 63.</div></div>
+<p>The longer windows help distinguish a brief movement from an extended period of activity. I calculated them within contiguous valid segments rather than across breaks in the recording.</p>
+<p>Of the original 23 participants, 21 had usable raw recordings. One was missing the GT3X file and another had activity-dependent gaps in the recording. I used wear logs to exclude reported device removals and excluded minutes with insufficient raw coverage. I retained periods with unconfirmed wear provisionally, since the logs were not necessarily accurate to the minute. Missing acceleration samples were never treated as zero movement.</p>
+<p>I selected class-balanced, L2-regularized logistic regression based on the earlier model comparison: the tree-based models had similar predictive performance but took substantially longer to train. I held out each participant in turn, fitting the scaler and model on the remaining participants. I selected the decision threshold within the training set using participant-held-out validation to minimize the discrepancy in daily duration. Some features use subsequent activity, so the pipeline is designed to analyze completed recordings rather than predict sleep in real time.</p>
+<h2>Verifying the pipeline</h2>
+<p>I refit the raw models using only the native-derived features, timestamps and diary labels and reproduced every prediction across the 204,995 retained minutes from all 21 participants, with zero score differences or binary disagreements. I separately verified the cleaned, count-free extractor against an actual GT3X recording: all 12 base acceleration features reproduced exactly across 10,153 valid minutes, with a maximum feature difference of zero. These checks establish reproducibility of the processing and modeling steps on the same data, not generalization to a new cohort.</p>
+<h2>Comparing raw acceleration with activity counts</h2>
+<p>I compared the two sets of features, individually and together, using the same 21 participants, 104 eligible days and 144,818 retained minutes. I also repeated the comparison without time-of-day inputs to distinguish the contribution of movement from the regularity of sleep schedules.</p>
+<figure class="raw-figure"><img src="assets/sleep-raw/raw_model_comparison.png" alt="Matched mean diary ROC AUC: counts 0.954, raw acceleration 0.961, combined 0.961 with timestamps; without timestamps 0.892, 0.912, 0.921." loading="lazy"><figcaption>Mean participant ROC AUC for all six logistic regression models. Higher AUC means the model ranks diary-labeled in-bed minutes above out-of-bed minutes more consistently.</figcaption></figure>
+<div class="sw-table raw-results"><table aria-label="Matched model comparison"><caption>Matched model performance</caption><thead><tr><th scope="col">Inputs</th><th scope="col">ROC AUC</th><th scope="col">Same time</th><th scope="col">Daily MAE (min)</th><th scope="col">Change MAE (min)</th></tr></thead><tbody>
+<tr class="section-row"><th colspan="5" scope="colgroup">With clock features</th></tr>
+<tr><th scope="row">Counts</th><td>0.954</td><td>70.6%</td><td>101.9</td><td>118.1</td></tr>
+<tr><th scope="row">Raw</th><td>0.961</td><td>73.6%</td><td>88.3</td><td>127.8</td></tr>
+<tr><th scope="row">Combined</th><td>0.961</td><td>75.2%</td><td>85.1</td><td>123.2</td></tr>
+<tr class="section-row"><th colspan="5" scope="colgroup">Without clock features</th></tr>
+<tr><th scope="row">Counts</th><td>0.892</td><td>70.8%</td><td>121.3</td><td>141.7</td></tr>
+<tr><th scope="row">Raw</th><td>0.912</td><td>74.0%</td><td>106.5</td><td>148.6</td></tr>
+<tr><th scope="row">Combined</th><td>0.921</td><td>75.1%</td><td>102.1</td><td>145.1</td></tr></tbody></table><div class="sw-caption">Participant averages. Higher AUC and same-time concordance are better. Lower mean absolute error (MAE) indicates closer agreement with the diary duration or its change between consecutive days.</div></div>
+<p>Even without clock features, the raw model ranked diary labels more consistently than the activity-count model (0.912 vs. 0.892 AUC). To evaluate movement at times when the clock alone was uninformative, I compared 39,473 pairs of minutes from the same person at the same clock time on different days with opposite diary labels. The raw model with timestamps ranked the in-bed minute higher in 73.6% of these comparisons, with half credit for ties. A clock-only model scores 50% on this measure.</p>
+<p>Using raw acceleration and timestamps reduced the mean absolute difference in daily duration from 101.9 to 88.3 minutes. The combined model did slightly better on duration and same-time comparisons, but had essentially the same AUC. The counts model was better at tracking changes in duration between days, so the raw model did not improve every measure. I kept raw acceleration and timestamps because they performed well without relying on the manufacturer’s activity counts.</p>
+<h2>Detecting brief movements at a finer time scale</h2>
+<p>Someone may roll over several times in the middle of the night without waking up. A minute-level sleep classifier cannot tell me much about the duration or frequency of those movements, so I built a separate detector using the raw samples.</p>
+<p>For each observed second, I looked for dynamic acceleration (RMS of at least 0.03 g) or a change in mean acceleration direction of at least 5°. I joined movements separated by no more than two observed quiet seconds, never across missing data or known nonwear. I then aligned those movement events with the minute-level predictions.</p>
+<figure class="raw-figure"><img src="assets/sleep-raw/synthetic_timeline.png" alt="Fictional sleep/wake score and movement event timeline with brief motion during predicted sleep, longer wake, and excluded periods." loading="lazy"><figcaption>Simulated example of the two outputs aligned in time. No participant trace is shown.</figcaption></figure>
+<p>This gives me two distinct outputs at different time resolutions: a minute-level classification and second-level movement events. I can retain the timing and duration of individual events, even when the surrounding minutes are classified as sleep. The events are a measure of detected movement, not a physiological measure of awakenings or sleep fragmentation.</p>
+<h2>Interpreting the sleep diary</h2>
+<p>The raw model with timestamps agreed with diary labels 90.6% of the time on average, but disagreement still amounted to about 130 minutes per day. If someone reports getting into bed at 11 p.m., they may not fall asleep until 11:20. Wake times may also reflect an alarm rather than the exact moment someone wakes or gets out of bed. These differences make diary agreement an imperfect measure of physiological sleep. A correct daily total can also hide discrepancies in when the predicted intervals occurred.</p>
+
+<p>To evaluate true sleep onset, awakenings and sleep duration, I would need an independent sleep measure. The two outputs here are a diary-referenced estimate and a measure of movement, neither of which independently establishes physiological sleep.</p>
+<h2>Applying the pipeline to research</h2>
+<p>Estimating sleep and wakefulness when diaries are missing could help retain recordings that would otherwise have to be excluded from analyses of sleep. I would keep model-derived estimates distinct from self-reported values and check whether including them changes the results.</p>
+<p>The movement detector also provides a way to quantify movement during inferred sleep, which could be useful for examining relationships between nocturnal restlessness, sleep patterns and cognitive measures. I have not yet evaluated those relationships, and the movement measure would need further validation before interpreting it as physiological sleep fragmentation.</p>
+<p><a class="sw-download" download href="assets/sleepwake-raw.zip">Download the raw-accelerometry Python project (.zip) ↓</a></p>
+<details class="sw-methods"><summary>Earlier activity-count benchmark: model comparisons and computational efficiency (23 participants)</summary>
+<p>Before moving to raw acceleration, I compared three models using activity counts. The earlier results use a different evaluation sample; the 0.899 AUC below should not be compared directly to the 0.961 above. The runtime measurements also apply only to the earlier activity-count models.</p>
+<p>If I get up at 7 on Monday and stay in bed until 9 on Tuesday, a model that knows only the time of day will give me exactly the same score at 8 both mornings.</p>
+<p>For the earlier benchmark, I used existing ActiGraph recordings and corresponding diaries of when participants went to bed and when they got up. I matched 231,237 minutes of activity counts to diary entries from 23 people.</p>
+<p>I used logistic regression to estimate when each person was in bed. For a baseline, I left out all the activity data and gave the model just the time of day. Its mean ROC AUC was <b>0.885</b>. Adding activity and whether it was a weekend brought that up to <b>0.899</b>.</p>
+<p>Both models did a pretty good job of ranking minutes spent in bed above minutes spent out of bed. Of course, if I’m comparing 3 a.m. with 3 p.m., I can probably do that myself.</p>
+<h2>Two mornings at 8 a.m.</h2>
+<p>So I made the comparison a little harder. I kept the person and the time of day the same and changed the day. At 6 a.m. I’m in bed both days. By 10 I’m up both days. At 8, my activity gives the model something to go on.</p>
+<div class="sw-demo" id="morning">
+<div class="sw-head"><b>My two mornings</b><span>Illustration</span></div>
+<div class="sw-legend"><span>In bed</span><span>Out of bed</span></div>
+<div class="sw-day">Monday<div style="--rise:25%"><i></i></div></div>
+<div class="sw-day">Tuesday<div style="--rise:75%"><i></i></div></div>
+<div class="sw-hours" aria-hidden="true"><span>6</span><span>7</span><span>8</span><span>9</span><span>10 am</span></div>
+<label for="sw-time">Compare both mornings at <output id="sw-clock" for="sw-time">8:00 a.m.</output></label>
+<input type="range" id="sw-time" min="360" max="600" value="480" step="15" aria-describedby="sw-answer">
+<div id="sw-answer" aria-live="polite">I’m up on Monday and still in bed on Tuesday. I’d count this pair.</div>
+<div class="sw-caption">Move the slider to try another time. I included the minute I reported getting up, so 7:00 still counts as in bed on Monday.</div>
+</div>
+<p>Across 115 complete days, I found <b>46,317 pairs of minutes</b> when someone was in bed one day and out of bed at the same time on another, according to their diary. I gave the model a point for ranking the in-bed minute higher, half a point for a tie and zero otherwise.</p>
+<p>Someone who gets up at the same time every morning contributes very few of these pairs. I calculated a score for each person and averaged those scores so everyone counted equally.</p>
+<div class="sw-score">
+<b>Same-time comparisons, with half credit for ties</b>
+<div class="sw-row"><span>Clock only</span><div><i style="width:50%"></i></div><b>50.0%</b></div>
+<div class="sw-row"><span>Looking back</span><div><i style="width:63.9%"></i></div><b>63.9%</b></div>
+<div class="sw-row"><span>Both directions</span><div><i style="width:69.2%"></i></div><b>69.2%</b></div>
+<div class="sw-caption">Average score across 23 people. The clock tied every pair. All three models used logistic regression.</div>
+</div>
+<p>The clock tied every pair. Adding recent activity and weekend status brought the score to <b>63.9%</b>. I’d been summarizing movement over the previous five and 30 minutes. Since I already had the entire week’s recording, I could look at what happened after each minute, too.</p>
+<p>If I roll over at 8 and barely move for the next hour, that movement means something different than if I roll over, get up and start making breakfast. With windows ranging from five minutes to an hour in both directions, the average score rose to <b>69.2%</b>. Nineteen of the 23 participants scored above 50%.</p>
+<h2>Comparing three models</h2>
+<p>I compared logistic regression, random forest and gradient boosting (XGBoost). Each time, I trained on 22 people and tested on the person I’d left out.</p>
+<p>I gave all three models the same inputs in each comparison. The trailing windows look back five and 30 minutes. The multiscale windows look both ways and include 15 minutes and an hour as well. In the last comparison I took out the clock and weekend information altogether.</p>
+<div class="sw-table">
+<label for="sw-set">Model inputs</label>
+<select id="sw-set">
+<option value="multi">Multiscale + time and weekend</option>
+<option value="trailing">Trailing + time and weekend</option>
+<option value="multi_activity">Multiscale activity only</option>
+</select>
+<table aria-label="Participant averages for the selected inputs">
+<thead><tr><th scope="col">Model</th><th scope="col">ROC<br>AUC</th><th scope="col">Same<br>time</th><th scope="col">Daily error<br>(min)</th></tr></thead>
+<tbody id="sw-body"><tr><th scope="row">Logistic regression</th><td>0.899</td><td>69.2%</td><td>102.1</td></tr><tr><th scope="row">Random forest</th><td>0.900</td><td>67.9%</td><td>106.7</td></tr><tr><th scope="row">XGBoost</th><td>0.899</td><td>68.6%</td><td>123.0</td></tr></tbody></table>
+<div id="sw-note" aria-live="polite">All three models had nearly identical AUCs. Logistic regression had the lowest daily error of these three.</div>
+<div class="sw-caption">ROC AUC uses all recorded minutes. The same-time score and mean absolute daily error use the 115 eligible days. Higher is better for the first two measures. Lower is better for daily error.</div>
+</div>
+<p>With activity alone, XGBoost did a better job than logistic regression of ranking minutes across the week (0.856 vs. 0.839 AUC). Once I put the clock and weekend back in, both came out to 0.899. They also scored about the same when I compared mornings like Monday and Tuesday, 68.6% for XGBoost and 69.2% for logistic regression.</p>
+<h2>Why I kept logistic regression</h2>
+<p>Leaving out one person at a time meant fitting each model 23 times. That’s where the difference between the three models started to add up.</p>
+<p>I timed all three using the same 24 predictors and one CPU thread each. Fitting the random forests took just under five minutes across the 23 folds. Logistic regression took about 14 seconds.</p>
+<div class="sw-score" id="fit-times">
+<b>Time spent fitting all 23 models per algorithm</b>
+<div class="timing-row"><span>Logistic regression</span><div><i style="width:4.791%"></i></div><b>14.4 s</b></div>
+<div class="timing-row"><span>Random forest</span><div><i style="width:98.398%"></i></div><b>295.2 s</b></div>
+<div class="timing-row"><span>XGBoost</span><div><i style="width:25.562%"></i></div><b>76.7 s</b></div>
+<div class="sw-caption">Each bar adds up one fit time per held-out participant. For the five folds I ran three times, I used the median. These times exclude data preparation, threshold selection and prediction.</div>
+</div>
+<p>Comparing the models on the same held-out person, logistic regression took a median of <b>95% less time to fit than random forest</b> and <b>81% less than XGBoost</b>. It also made predictions faster, although even the slowest model usually got through a person’s entire week in under a tenth of a second.</p>
+<p>The tradeoff was memory. The fitted logistic regression model took up just 1.8 KiB on disk, but the process used more additional memory while fitting and predicting than either tree model did on one thread.</p>
+<details class="sw-methods timing-details"><summary>Prediction time, memory and model size</summary>
+<div class="sw-table">
+<table aria-label="Single-thread medians across 23 participant folds"><thead><tr><th scope="col">Model</th><th scope="col">Predict<br>(ms)</th><th scope="col">Peak increase<br>(MiB)</th><th scope="col">File<br>(KiB)</th></tr></thead><tbody>
+<tr><th scope="row">Logistic regression</th><td>1.10</td><td>101.1</td><td>1.8</td></tr><tr><th scope="row">Random forest</th><td>88.63</td><td>58.2</td><td>12,697.7</td></tr><tr><th scope="row">XGBoost</th><td>13.78</td><td>38.2</td><td>158.8</td></tr></tbody></table><div class="sw-caption">Medians across the same 23 folds. Each prediction batch covered one participant’s recording (10,008 to 10,158 minutes). I timed repeated calls after a warm-up.</div></div>
+<p>I measured the rise in peak resident memory from the point when the arrays were loaded through prediction. I then saved each fitted model without compression, including the scaler for logistic regression.</p>
+<p>I calculated each percentage reduction within a fold before taking the median. I ran the models one at a time on a shared Linux machine with an AMD EPYC 9V74 processor. When I gave the tree models six threads, logistic regression still fit faster on one. The exact times depend on the hardware and the other work running on it.</p></details>
+<h2>Getting the total right</h2>
+<p>Say I miss someone’s first 45 minutes in bed and tack on an extra 45 minutes after they get up. I’ve gotten 90 minutes wrong and the total exactly right.</p>
+<p>That happened to some extent with the shorter windows. Logistic regression disagreed with the diaries on an average of <b>165 minutes a day</b>. When I added up the minutes for each day and compared the totals, the average absolute error was <b>94 minutes</b>, the lowest of the nine combinations above.</p>
+<p>The clock alone did a little better at 91 minutes. It gave each person the same estimate every day, though, so it couldn’t pick up a change in my daily total.</p>
+<h2>Time in bed and time asleep</h2>
+<p>If I get into bed at 11 and read for 20 minutes, I’ll put 11 in my diary. A model could correctly classify me as awake for all 20 minutes and I’d count every one of them as a disagreement.</p>
+<p>With the shorter windows, logistic regression disagreed with the diary about 46% of the time within 15 minutes of getting into or out of bed. More than an hour away, that dropped to about 6%. Giving the first and last few minutes in bed less weight during training made little difference farther from those transitions.</p>
+<p>In this earlier activity-count analysis, I favored logistic regression for both tasks. I’d use the longer windows to compare days and the shorter ones to estimate daily time in bed from activity. To tell how much of that time someone actually spent asleep, I’d need an independent measure of sleep.</p>
+<details class="sw-methods"><summary>How I evaluated the models</summary>
+<p><b>What the diary tells me.</b> I labeled each minute from the reported bedtime through the reported out-of-bed minute as in bed. A zero can also mean an entry was missing. The export alone doesn’t tell me when someone took the monitor off.</p>
+<p><b>Which days counted.</b> I started each day at 2 p.m. to keep most nights together. I set aside 45 partial days, 13 complete days with no diary interval and 10 with an interval crossing that boundary. That left 165,600 minutes for daily and matched comparisons. I counted daytime predictions too.</p>
+<p><b>Choosing a cutoff.</b> I divided participants into five groups. I left the test person’s entire group out of cutoff selection, then rotated the other four through validation. Choosing a cutoff for daily totals reduced the simpler logistic model’s error from 133.9 minutes at a fixed 0.50 cutoff to 94.0. AUC and the same-time comparisons use the scores directly.</p>
+<p><b>Uncertainty.</b> A minute can appear in several pairs, so I resampled participants 5,000 times. The 95% bootstrap interval for the 69.2% score was 63.6% to 74.6%. With the same multiscale inputs, XGBoost scored 0.58 percentage points lower than logistic regression (95% interval for the difference, −3.79 to +2.78 points). These intervals use the fitted predictions. I used the same 23 people to compare models, so the next test would be on a new group.</p>
+<p><b>Timing.</b> The longer windows use future activity, and even the shorter model uses summaries of the whole recording. I ran these analyses after the monitors came back.</p>
+</details>
+<h2>Try it with simulated activity</h2>
+<p>I included a Python script that generates fictional recordings and diaries. You can run all nine comparisons and the clock baseline. I also included the Linux scripts I used to time the models. The results on this page come from the study, so your numbers will differ.</p>
+<p><a class="sw-download" download href="assets/actigraphy-diary.zip">Download the earlier activity-count Python project (.zip) ↓</a></p>
+<script>
+(() => {
+  const time = document.getElementById('sw-time');
+  const answer = document.getElementById('sw-answer');
+  function compareMornings() {
+    const minute = Number(time.value);
+    const label = Math.floor(minute / 60) + ':' + String(minute % 60).padStart(2,'0') + ' a.m.';
+    document.getElementById('sw-clock').value = label;
+    time.setAttribute('aria-valuetext', label);
+    document.getElementById('morning').style.setProperty('--marker', (minute - 360) / 240 * 100 + '%');
+    if (minute <= 420) {
+      answer.textContent = 'Both diaries still say I’m in bed. I’d leave this pair out.';
+    } else if (minute <= 540) {
+      answer.textContent = 'I’m up on Monday and still in bed on Tuesday. I’d count this pair.';
+    } else {
+      answer.textContent = 'I’m up both mornings. I’d leave this pair out.';
+    }
+  }
+  time.addEventListener('input', compareMornings);
+  compareMornings();
+
+  const results = {"multi": {"rows": [["Logistic regression", "0.899", "69.2%", "102.1"], ["Random forest", "0.900", "67.9%", "106.7"], ["XGBoost", "0.899", "68.6%", "123.0"]], "note": "All three models had nearly identical AUCs. Logistic regression had the lowest daily error of these three."}, "trailing": {"rows": [["Logistic regression", "0.895", "63.9%", "94.0"], ["Random forest", "0.896", "64.5%", "101.2"], ["XGBoost", "0.895", "63.2%", "124.2"]], "note": "Using five- and 30-minute windows, logistic regression had the smallest daily error of all nine combinations."}, "multi_activity": {"rows": [["Logistic regression", "0.839", "69.4%", "123.1"], ["Random forest", "0.854", "68.8%", "128.7"], ["XGBoost", "0.856", "69.6%", "141.3"]], "note": "Without the clock or weekend indicator, XGBoost had the highest AUC. It also had the largest daily error."}};
+  const inputs = document.getElementById('sw-set');
+  function showComparison() {
+    const {rows, note} = results[inputs.value];
+    const body = document.getElementById('sw-body');
+    rows.forEach((row, i) => row.forEach((value, j) => {
+      body.rows[i].cells[j].textContent = value;
+    }));
+    document.getElementById('sw-note').textContent = note;
+  }
+  inputs.addEventListener('change', showComparison);
+  showComparison();
+})();
+</script>
+</details>
 <section class="related-work" aria-labelledby="related-title"><h2 id="related-title">Related projects</h2><ul><li><a href="shift.html">Distribution shift in wearable data<span aria-hidden="true">→</span></a></li><li><a href="states.html">Tracking changes in brain connectivity<span aria-hidden="true">→</span></a></li><li><a href="exercise.html">Running a randomized exercise trial<span aria-hidden="true">→</span></a></li></ul><a class="all-work" href="index.html#projects">View all projects <span aria-hidden="true">→</span></a></section></article></main>
 <footer id="contactMe"><section><small>Contact · Boston, MA</small><h2>Let’s talk.</h2><p>I'm based in Boston and open to both local and remote opportunities. Whether you're working on an interesting data science problem, building something new or simply interested in exchanging ideas, I'd love to hear from you.</p><div class="actions"><a href="contact.html">Contact me →</a><a href="mailto:matt@matthewdunnephd.com">matt@matthewdunnephd.com <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a href="https://www.linkedin.com/in/matthewdunnephd/">LinkedIn <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a href="https://github.com/matt-dunne">GitHub <svg aria-hidden="true" height="13" viewBox="0 0 16 16" width="13"><path d="M3 13L13 3M3 3H13V13" fill="none" stroke="currentColor" stroke-width="1.8"></path></svg></a><a download="" href="Matthew-Dunne-Resume.pdf">Download resume ↓</a><a href="#home">Back to top ↑</a></div></section></footer></body></html>
